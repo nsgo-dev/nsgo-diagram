@@ -12,7 +12,7 @@ import (
 const Module = "nsgo-diagram"
 
 func init() {
-	tsx.Register(Module, map[string]core.Node{"Diagram": diagram.View{}})
+	tsx.Register(Module, map[string]core.Node{"Diagram": diagram.View{}}, tsx.TypePrefix("Diagram"))
 	// An app can override only the theme fields it needs, as in Go.
 	tsx.Optional[diagram.Theme]("Background", "Text", "Muted", "Line", "Surface", "SurfaceAlt", "Border", "Accent", "Critical", "Series", "Radius", "StrokeWidth")
 }

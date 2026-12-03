@@ -4,7 +4,7 @@ go 1.27.3
 
 require (
 	github.com/firede/limu v0.5.1
-	github.com/nsgo-dev/nsgo v0.4.1-nightly.20261202.0.20261203080416-bb2d49ec7f9c
+	github.com/nsgo-dev/nsgo v0.4.1-nightly.20261202.0.20261203095911-ef7715acff0b
 )
 
 require (

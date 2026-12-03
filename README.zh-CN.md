@@ -66,7 +66,7 @@ import { Diagram } from "nsgo-diagram";
   plugins={[{ codeLanguage: "mermaid", renderCode: (code) => <Diagram source={code.code} errorClass="font-mono" /> }]} />
 ```
 
-`Diagram` 接受 `source`、`fontSize`、部分 `theme`、`icons`、`accessibilityLabel` 和常用的样式属性。沙箱中的代码包只有在其 `tsx.Sandbox` 的 `Modules` 列出 `"nsgo-diagram"` 时才能导入它。
+`Diagram` 接受 `source`、`fontSize`、部分 `theme`（`DiagramTheme`）、`icons`、`accessibilityLabel` 和常用的样式属性。沙箱中的代码包只有在其 `tsx.Sandbox` 的 `Modules` 列出 `"nsgo-diagram"` 时才能导入它。
 
 ## 示例
 

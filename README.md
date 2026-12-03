@@ -66,7 +66,7 @@ import { Diagram } from "nsgo-diagram";
   plugins={[{ codeLanguage: "mermaid", renderCode: (code) => <Diagram source={code.code} errorClass="font-mono" /> }]} />
 ```
 
-`Diagram` takes `source`, `fontSize`, a partial `theme`, `icons`, `accessibilityLabel` and the usual styling props. A sandboxed bundle imports it only when its `tsx.Sandbox` lists `"nsgo-diagram"` in `Modules`.
+`Diagram` takes `source`, `fontSize`, a partial `theme` (`DiagramTheme`), `icons`, `accessibilityLabel` and the usual styling props. A sandboxed bundle imports it only when its `tsx.Sandbox` lists `"nsgo-diagram"` in `Modules`.
 
 ## Example
 

@@ -86,7 +86,7 @@ mount(() => <TextView markdown={`+strconv.Quote(markdown)+`}
 
 func TestDiagramDeclarations(t *testing.T) {
 	d := tsx.Declarations()["types/"+diagramtsx.Module+".d.ts"]
-	for _, want := range []string{"export declare const Diagram:", "export interface Theme", "theme?: Theme", "radius?: number", "strokeWidth?: number"} {
+	for _, want := range []string{"export declare const Diagram:", "export interface DiagramTheme", "theme?: DiagramTheme", "radius?: number", "strokeWidth?: number"} {
 		if !strings.Contains(d, want) {
 			t.Errorf("diagram declarations lack %q", want)
 		}
