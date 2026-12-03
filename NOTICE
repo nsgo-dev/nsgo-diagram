@@ -1,0 +1,36 @@
+NSGo Diagram
+Copyright 2026 ONEO <https://oneo.me>
+
+NSGo Diagram moved out of NSGo, https://github.com/nsgo-dev/nsgo, Copyright
+2026 ONEO, licensed under the Apache License, Version 2.0: its root package
+was NSGo's base/diagram and its tsx package NSGo's tsx/diagram.
+
+paint.go draws limu's scenes as limumygo, limu's adapter to MyGo, draws them,
+https://github.com/firede/limu, Copyright (c) 2026 Firede, licensed under the
+MIT License: what each item's parts, markers and label are painted in, and
+where a label's lines and spans go. limu, which this module imports, ports
+much of Pele, https://github.com/obsidianmd/pele, Copyright (c) 2026 kepano,
+under the MIT License, and carries both notices in its LICENSE. limu's
+license:
+
+MIT License
+
+Copyright (c) 2026 Firede
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
