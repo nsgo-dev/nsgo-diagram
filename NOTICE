@@ -1,13 +1,33 @@
-NSGo Diagram
+NSGo Rich
 Copyright 2026 ONEO <https://oneo.me>
 
-NSGo Diagram moved out of NSGo, https://github.com/nsgo-dev/nsgo, Copyright
-2026 ONEO, licensed under the Apache License, Version 2.0: its root package
-was NSGo's base/diagram and its tsx package NSGo's tsx/diagram.
+NSGo Rich combines NSGo Diagram and NSGo Formula, which moved out of NSGo,
+https://github.com/nsgo-dev/nsgo, Copyright 2026 ONEO, licensed under the
+Apache License, Version 2.0: diagram was NSGo's base/diagram (and diagram/tsx
+was NSGo's tsx/diagram), and formula was NSGo's base/formula (and formula/tsx
+was NSGo's tsx/formula).
 
-paint.go draws limu's scenes as limumygo, limu's adapter to MyGo, draws them,
-https://github.com/firede/limu, Copyright (c) 2026 Firede, licensed under the
-MIT License: what each item's parts, markers and label are painted in, and
+The formula package typesets math with Untie, https://github.com/caelyreth/untie,
+Copyright 2026 Yu (Caelyreth), available under the MIT License or the Apache
+License, Version 2.0, at your option, which this module imports. How View
+draws Untie's display list on a canvas, keeps its layouts, says a formula to
+assistive technology and copies it as MathML follows Untie's contrib/mygo
+adapter, which draws formulas in MyGo, https://github.com/egoist/mygo,
+Copyright (c) 2026 MyGo contributors, licensed under the MIT License. The
+adapter is under Untie's licenses; it was the reference, and none of its code
+is copied.
+
+formula/fonts/NewCMMath-Book.otf is New Computer Modern Math Book, Copyright
+(C) 2019-2026 Antonis Tsolomitis, copied unmodified from typst/typst-assets,
+https://github.com/typst/typst-assets, at commit 94dcb990. It is one file of
+the NewComputerModern package, whose complete and unmodified Work is on CTAN,
+https://ctan.org/pkg/newcomputermodern, version 8.1.1 of 2026-06-22. It is
+licensed under the GUST Font License 1.0, that is, under the LaTeX Project
+Public License 1.3c; formula/fonts/LICENSE holds both texts.
+
+diagram/paint.go draws limu's scenes as limumygo, limu's adapter to MyGo, draws
+them, https://github.com/firede/limu, Copyright (c) 2026 Firede, licensed under
+the MIT License: what each item's parts, markers and label are painted in, and
 where a label's lines and spans go. limu, which this module imports, ports
 much of Pele, https://github.com/obsidianmd/pele, Copyright (c) 2026 kepano,
 under the MIT License, and carries both notices in its LICENSE. limu's

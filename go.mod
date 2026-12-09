@@ -3,8 +3,11 @@ module github.com/nsgo-dev/nsgo-rich
 go 1.27.3
 
 require (
+	github.com/caelyreth/untie v0.5.1
+	github.com/ebitengine/purego v0.11.3
 	github.com/firede/limu v0.5.2
-	github.com/nsgo-dev/nsgo v0.4.1-nightly.20261202.0.20261203125454-d5b6c7246029
+	github.com/nsgo-dev/nsgo v0.4.1-nightly.20261202.0.20261203151709-5c4bbe35ba97
+	golang.org/x/image v0.48.0
 )
 
 require (
@@ -15,11 +18,12 @@ require (
 	github.com/clipperhouse/displaywidth v0.11.0 // indirect
 	github.com/clipperhouse/uax29/v2 v2.7.0 // indirect
 	github.com/davecgh/go-spew v1.1.1 // indirect
-	github.com/ebitengine/purego v0.11.3 // indirect
 	github.com/evanw/esbuild v0.28.2 // indirect
 	github.com/gdamore/encoding v1.0.1 // indirect
 	github.com/gdamore/tcell/v3 v3.6.0 // indirect
 	github.com/go-sourcemap/sourcemap v2.1.4+incompatible // indirect
+	github.com/go-text/typesetting v0.3.5 // indirect
+	github.com/go-typeset/bidi v0.3.1 // indirect
 	github.com/google/jsonschema-go v0.4.3 // indirect
 	github.com/google/licenseclassifier/v2 v2.0.0 // indirect
 	github.com/lucasb-eyer/go-colorful v1.4.1 // indirect
@@ -32,7 +36,6 @@ require (
 	github.com/yuin/goldmark v1.8.7 // indirect
 	go.yaml.in/yaml/v3 v3.0.6 // indirect
 	golang.org/x/crypto v0.59.0 // indirect
-	golang.org/x/image v0.48.0 // indirect
 	golang.org/x/mod v0.43.0 // indirect
 	golang.org/x/net v0.63.0 // indirect
 	golang.org/x/oauth2 v0.38.0 // indirect
