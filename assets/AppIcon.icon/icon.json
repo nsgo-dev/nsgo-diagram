@@ -1,0 +1,8 @@
+{
+  "fill": { "automatic-gradient": "display-p3:0.98,0.45,0.20,1" },
+  "groups": [
+    { "layers": [ { "image-name": "01-flow.svg", "name": "01-flow" } ] },
+    { "layers": [ { "image-name": "02-braces.svg", "name": "02-braces" } ] }
+  ],
+  "supported-platforms": { "squares": "shared" }
+}
