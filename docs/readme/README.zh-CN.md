@@ -1,11 +1,34 @@
-# NSGo Rich
+<h1 align="center">NSGo Rich</h1>
 
-[English](README.md) | 简体中文
+<p align="center">
+  <a href="../../README.md">English</a> |
+  <strong>简体中文</strong>
+</p>
 
-为 [NSGo](https://github.com/nsgo-dev/nsgo) 应用提供原生富内容渲染插件：
+<p align="center">
+  <a href="https://pkg.go.dev/github.com/nsgo-dev/nsgo-rich"><img alt="Go 参考文档" src="https://pkg.go.dev/badge/github.com/nsgo-dev/nsgo-rich.svg"></a>
+  <a href="../../LICENSE"><img alt="许可证" src="https://img.shields.io/badge/license-Apache--2.0-blue"></a>
+</p>
 
-- **数学公式（`formula`）**：由 [Untie](https://github.com/caelyreth/untie) 排版 TeX 和 Typst 公式，用 New Computer Modern Math 字体画在画布上——行内公式落在所在文本的基线上，行间公式单独成行。公式跟随文本的字号和颜色；行间公式过宽时在关系符和运算符处换行；辅助技术会用英文或中文读出公式内容；复制时得到 TeX 和 Presentation MathML。
-- **Mermaid 图表（`diagram`）**：由 [limu](https://github.com/firede/limu) 解析并排版 Pele 支持的所有图表类型——流程图、时序图、类图、状态图、实体关系图、甘特图、饼图、思维导图、时间线等，用平台字体画在画布上，随应用切换浅色或深色。按下带链接的元素会打开链接，指针停在元素上时显示提示，容器较窄时宽流程图会改为纵向排列。
+<p align="center">
+  <a href="https://github.com/oneo-me"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-oneo--me-181717?logo=github&logoColor=white"></a>
+  <a href="https://oneo.me"><img alt="博客" src="https://img.shields.io/badge/%E5%8D%9A%E5%AE%A2-oneo.me-0969da"></a>
+  <a href="https://x.com/oneo666"><img alt="X" src="https://img.shields.io/badge/X-%40oneo666-000000?logo=x&logoColor=white"></a>
+  <a href="https://github.com/sponsors/oneo-me"><img alt="GitHub 赞助" src="https://img.shields.io/badge/GitHub%20%E8%B5%9E%E5%8A%A9-ea4aaa?logo=githubsponsors&logoColor=white"></a>
+</p>
+
+<p align="center">
+  为 <a href="https://github.com/nsgo-dev/nsgo">NSGo</a> 应用提供原生数学公式和 Mermaid 图表插件，应用只链接实际导入的那一个。
+</p>
+
+## 功能
+
+- **数学公式（`formula`）**：支持 TeX 和 Typst，由 [Untie](https://github.com/caelyreth/untie) 排版，用 New Computer Modern Math 字体绘制。
+  - 行内公式落在文本基线上，行间公式单独成行；公式跟随文本字号和颜色，过宽时在关系符处换行。
+  - 辅助技术用英文或中文读出公式，复制时得到 TeX 和 Presentation MathML。
+- **Mermaid 图表（`diagram`）**：支持 Pele 能画的所有图表类型，由 [limu](https://github.com/firede/limu) 用平台字体排版。
+  - 流程图、时序图、类图、状态图、实体关系图、甘特图、饼图、思维导图、时间线等，随应用切换浅色或深色。
+  - 按下带链接的元素会打开链接，指针停留时显示提示，容器较窄时宽流程图改为纵向排列。
 
 ## 安装
 
@@ -140,8 +163,8 @@ import { Diagram, Formula } from "nsgo-rich";
 
 ## 示例
 
-- [`examples/formulas`](examples/formulas)：展示含行内和行间公式的文档、一个复制为 MathML 的 Typst 公式，以及一条流式输出公式的聊天回复。
-- [`examples/diagrams`](examples/diagrams)：展示一份图表跟随 `ui` 调色板的文档，以及一条流式输出图表的聊天回复。
+- [`examples/formulas`](../../examples/formulas)：展示含行内和行间公式的文档、一个复制为 MathML 的 Typst 公式，以及一条流式输出公式的聊天回复。
+- [`examples/diagrams`](../../examples/diagrams)：展示一份图表跟随 `ui` 调色板的文档，以及一条流式输出图表的聊天回复。
 
 ```sh
 go tool nsgo dev examples/formulas
@@ -149,6 +172,8 @@ go tool nsgo dev examples/diagrams
 ```
 
 ## 开发
+
+在存储库根目录运行；包之间的边界见 [ARCHITECTURE.md](../../ARCHITECTURE.md)。
 
 ```sh
 go tool nsgo check
@@ -158,6 +183,6 @@ go tool nsgo test -target web
 go tool nsgo check -target all
 ```
 
-## 许可
+## 许可证
 
-Apache License 2.0；见 [LICENSE](LICENSE) 和 [NOTICE](NOTICE)，后者注明了 Untie（MIT 或 Apache 2.0）及其 MyGo 适配、limu（MIT）与 Pele（MIT），以及采用 GUST Font License 的 New Computer Modern Math（[formula/fonts/LICENSE](formula/fonts/LICENSE)）。
+Apache License 2.0；见 [LICENSE](../../LICENSE) 和 [NOTICE](../../NOTICE)，后者注明了 Untie（MIT 或 Apache 2.0）及其 MyGo 适配、limu（MIT）与 Pele（MIT），以及采用 GUST Font License 的 New Computer Modern Math（[formula/fonts/LICENSE](../../formula/fonts/LICENSE)）。
