@@ -1,11 +1,34 @@
-# NSGo Rich
+<h1 align="center">NSGo Rich</h1>
 
-English | [简体中文](README.zh-CN.md)
+<p align="center">
+  <strong>English</strong> |
+  <a href="docs/readme/README.zh-CN.md">简体中文</a>
+</p>
 
-Native rich-content rendering plugins for [NSGo](https://github.com/nsgo-dev/nsgo) apps:
+<p align="center">
+  <a href="https://pkg.go.dev/github.com/nsgo-dev/nsgo-rich"><img alt="Go Reference" src="https://pkg.go.dev/badge/github.com/nsgo-dev/nsgo-rich.svg"></a>
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-blue"></a>
+</p>
 
-- **Math formulas (`formula`)**: [Untie](https://github.com/caelyreth/untie) lays out TeX and Typst formulas, drawn on a canvas in New Computer Modern Math, inline on their text's baseline or as display formulas of their own. Formulas follow the text's size and color, wrap a display formula that is too wide at its relations and operators, read to assistive technology in English or Chinese, and copy as TeX and Presentation MathML.
-- **Mermaid diagrams (`diagram`)**: [limu](https://github.com/firede/limu) reads and lays out every diagram type Pele draws — flowcharts, sequence, class, state and entity relationship diagrams, Gantt charts, pies, mind maps, timelines and more — painted on a canvas in the platform's font, light or dark as the app shows. Linked items open when pressed, tooltips show while the pointer rests on an item, and a wide flowchart turns to run down when its container is narrow.
+<p align="center">
+  <a href="https://github.com/oneo-me"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-oneo--me-181717?logo=github&logoColor=white"></a>
+  <a href="https://oneo.me"><img alt="Blog" src="https://img.shields.io/badge/Blog-oneo.me-0969da"></a>
+  <a href="https://x.com/oneo666"><img alt="X" src="https://img.shields.io/badge/X-%40oneo666-000000?logo=x&logoColor=white"></a>
+  <a href="https://github.com/sponsors/oneo-me"><img alt="GitHub Sponsors" src="https://img.shields.io/badge/GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white"></a>
+</p>
+
+<p align="center">
+  Native math formula and Mermaid diagram plugins for <a href="https://github.com/nsgo-dev/nsgo">NSGo</a> apps, each linked only when you import it.
+</p>
+
+## Features
+
+- **Math formulas (`formula`)**: TeX and Typst, laid out by [Untie](https://github.com/caelyreth/untie) and drawn in New Computer Modern Math.
+  - Formulas sit inline on the text's baseline or on a line of their own, follow the text's size and color, and wrap at relations when too wide.
+  - They read to assistive technology in English or Chinese and copy as TeX and Presentation MathML.
+- **Mermaid diagrams (`diagram`)**: every diagram type Pele draws, laid out by [limu](https://github.com/firede/limu) in the platform's font.
+  - Flowcharts, sequence, class, state and ER diagrams, Gantt charts, pies, mind maps, timelines and more, light or dark as the app shows.
+  - Linked items open when pressed, tooltips show on hover, and a wide flowchart turns to run down in a narrow container.
 
 ## Install
 
@@ -149,6 +172,8 @@ go tool nsgo dev examples/diagrams
 ```
 
 ## Development
+
+Run from the repository root; see [ARCHITECTURE.md](ARCHITECTURE.md) for the package boundaries.
 
 ```sh
 go tool nsgo check

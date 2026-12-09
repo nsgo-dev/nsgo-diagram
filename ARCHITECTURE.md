@@ -1,53 +1,30 @@
-# NSGo Rich Architecture
+# NSGo Rich architecture
 
-NSGo Rich (`github.com/nsgo-dev/nsgo-rich`) consolidates heavy rich-content rendering plugins for [NSGo](https://github.com/nsgo-dev/nsgo) into a single Go module while keeping each renderer isolated so apps only link what they import.
+NSGo Rich is one Go module of heavy rich-content plugins for [NSGo](https://github.com/nsgo-dev/nsgo): a TeX and Typst formula renderer built on Untie and an embedded math font, and a Mermaid diagram renderer built on limu. Each renderer is its own package, so an app links only the engines it imports.
 
-## Tech Stack
+## Code map
 
-- **Language & Toolchain**: Go (1.27+), built and checked with `go tool nsgo`
-- **UI Engine**: `github.com/nsgo-dev/nsgo` (`core`, `base/textview`, `tsx`)
-- **Formula Engine**: `github.com/caelyreth/untie` + embedded `NewCMMath-Book.otf` (1.4 MB, GUST Font License)
-- **Diagram Engine**: `github.com/firede/limu` (Mermaid layout & scene model)
-- **License**: Apache License 2.0 (with third-party notices in `NOTICE`)
+| Package | Responsibility |
+| --- | --- |
+| `formula` | Formula layout, drawing, speech, clipboard and the `textview` plugin; embeds the math font from `formula/fonts` |
+| `diagram` | Mermaid parsing, layout, painting, hit testing, tooltips and the `textview` plugin |
+| `formula/tsx`, `diagram/tsx` | Register `Formula` and `Diagram` into the TSX module `"nsgo-rich"` |
+| `rich` (root) | `Plugins()`, which opts into both renderers |
+| `tsx` (root) | Blank-imports both TSX packages |
+| `examples/` | Runnable showcase apps, not part of the API |
 
-## Module & Package Layout
+## Boundaries
 
-```text
-github.com/nsgo-dev/nsgo-rich
-├── rich.go              # Convenience root package: Plugins() returning formula + diagram plugins
-├── tsx/                 # Convenience TSX registration importing both formula/tsx and diagram/tsx
-├── formula/             # Standalone TeX & Typst math renderer (no dependency on diagram/limu)
-│   ├── fonts/           # Embedded New Computer Modern Math font + license
-│   ├── locales/         # Speech & UI localization for formulas
-│   └── tsx/             # Registers Formula into TSX module "nsgo-rich"
-├── diagram/             # Standalone Mermaid diagram renderer (no dependency on formula/untie/fonts)
-│   ├── locales/         # UI localization for diagrams
-│   └── tsx/             # Registers Diagram into TSX module "nsgo-rich"
-└── examples/
-    ├── formulas/        # Formula showcase & streaming chat example
-    └── diagrams/        # Diagram showcase & streaming chat example
-```
+- `formula` and `diagram` never import each other, directly or through a shared helper package.
+- An app importing only `diagram` must not link Untie or the math font; one importing only `formula` must not link limu.
+- Only the root `rich` and `tsx` packages may import both renderers, because importing them is the opt-in to linking both.
+- `diagram` reads no `ui` colors; apps theme it through `ThemeFunc`, so the renderer stays independent of the `ui` palette.
+- Both TSX packages register into the same module name, and `go tool nsgo check` generates `.nsgo/types/nsgo-rich.d.ts` from what the host actually registered.
 
-## Link Isolation Rules
+## Core flows
 
-1. `formula` and `diagram` MUST NOT import each other.
-2. Apps that import only `github.com/nsgo-dev/nsgo-rich/diagram` MUST NOT link `untie` or the embedded math font.
-3. Apps that import only `github.com/nsgo-dev/nsgo-rich/formula` MUST NOT link `limu`.
-4. Importing the root package (`github.com/nsgo-dev/nsgo-rich`) or root `tsx` package opts into both.
+On native targets the formula font is parsed off the main thread. On the web, formula layout runs in a dedicated Web Worker that reuses the page's compiled Wasm module, falling back to the page when the browser has no `Worker`, because parsing the font and laying out formulas would otherwise block the page. HarmonyOS and WeChat mini programs run everything in the app's own Wasm instance.
 
-## TSX Registration
+## Verification
 
-`nsgo/tsx.Register` appends exports into the target module name. Both `formula/tsx` and `diagram/tsx` register into `"nsgo-rich"`:
-
-- `formula/tsx` exports `Formula` (`FormulaDialect`, etc.)
-- `diagram/tsx` exports `Diagram` (`DiagramTheme`, etc.)
-- `tsx` blank-imports both for apps that want everything in one line
-
-`go tool nsgo check` generates `.nsgo/types/nsgo-rich.d.ts` containing only the components registered by the Go host.
-
-## Platforms & Verification
-
-- **Desktop & Mobile (macOS, Windows, Linux, iOS, Android, watchOS)**: Native canvas rendering; formula font parsed off the main thread.
-- **Web**: Formula layout runs in a dedicated Web Worker (`nsgo-worker.js`) reusing the compiled Wasm module (with in-page fallback).
-- **Mini-programs / HarmonyOS**: In-instance Wasm execution.
-- **CI**: Headless check & test, macOS native test, Chrome web test, and `go tool nsgo check -target all`.
+CI in `.github/workflows/test.yml` runs headless checks and tests, native macOS tests, Chrome tests and a vet of every target. Check visual changes against the screenshots it uploads; the commands are in the [README](README.md#development).
