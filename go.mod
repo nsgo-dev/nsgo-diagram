@@ -1,4 +1,4 @@
-module github.com/nsgo-dev/nsgo-diagram
+module github.com/nsgo-dev/nsgo-rich
 
 go 1.27.3
 

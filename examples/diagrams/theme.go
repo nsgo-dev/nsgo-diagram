@@ -5,7 +5,7 @@ import (
 	"github.com/nsgo-dev/nsgo/core"
 	"github.com/nsgo-dev/nsgo/ui"
 
-	diagram "github.com/nsgo-dev/nsgo-diagram"
+	"github.com/nsgo-dev/nsgo-rich/diagram"
 )
 
 // themedDiagram draws a text view's mermaid blocks in ui's palette where the view is. The mapping belongs to the app: the diagram package reads no ui colors itself.

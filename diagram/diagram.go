@@ -14,7 +14,7 @@ import (
 	"github.com/firede/limu/scene"
 	"github.com/firede/limu/style"
 
-	"github.com/nsgo-dev/nsgo-diagram/locales"
+	"github.com/nsgo-dev/nsgo-rich/diagram/locales"
 	"github.com/nsgo-dev/nsgo/base/textview"
 	"github.com/nsgo-dev/nsgo/core"
 )

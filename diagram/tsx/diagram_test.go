@@ -14,7 +14,7 @@ import (
 	"github.com/nsgo-dev/nsgo/tsx/compiler"
 	_ "github.com/nsgo-dev/nsgo/tsx/textview"
 
-	diagramtsx "github.com/nsgo-dev/nsgo-diagram/tsx"
+	diagramtsx "github.com/nsgo-dev/nsgo-rich/diagram/tsx"
 )
 
 func start(t *testing.T, source string) *nsgotest.App {
@@ -34,7 +34,7 @@ func drawnText(v *nsgotest.View) []string {
 
 func TestDiagramSourceFollowsProps(t *testing.T) {
 	app := start(t, `import { mount, signal, View } from "nsgo";
-import { Diagram } from "nsgo-diagram";
+import { Diagram } from "nsgo-rich";
 function App() {
   const source = signal("flowchart LR\n  A[Start] --> B[Done]");
   return <View>
@@ -72,7 +72,7 @@ func TestTextViewPluginDrawsTheCodeBlock(t *testing.T) {
 	const markdown = "Before.\n\n```mermaid\nflowchart LR\n  A[Start] --> B[Done]\n```\n\n```go\nplain code\n```"
 	app := start(t, `import { mount } from "nsgo";
 import { TextView } from "nsgo/base";
-import { Diagram } from "nsgo-diagram";
+import { Diagram } from "nsgo-rich";
 mount(() => <TextView markdown={`+strconv.Quote(markdown)+`}
   plugins={[{ codeLanguage: "mermaid", renderCode: (code) => <Diagram testID="attachment" source={code.code} /> }]} />);`)
 	v := app.Find("id:attachment")
@@ -85,6 +85,9 @@ mount(() => <TextView markdown={`+strconv.Quote(markdown)+`}
 }
 
 func TestDiagramDeclarations(t *testing.T) {
+	if diagramtsx.Module != "nsgo-rich" {
+		t.Fatalf("Module = %q; want %q", diagramtsx.Module, "nsgo-rich")
+	}
 	d := tsx.Declarations()["types/"+diagramtsx.Module+".d.ts"]
 	for _, want := range []string{"export declare const Diagram:", "export interface DiagramTheme", "theme?: DiagramTheme", "radius?: number", "strokeWidth?: number"} {
 		if !strings.Contains(d, want) {
@@ -95,7 +98,7 @@ func TestDiagramDeclarations(t *testing.T) {
 
 func TestSandboxCanDrawADiagram(t *testing.T) {
 	code, err := bundler.Compile(fstest.MapFS{"App.tsx": {Data: []byte(`import { mount } from "nsgo";
-import { Diagram } from "nsgo-diagram";
+import { Diagram } from "nsgo-rich";
 mount(() => <Diagram testID="sandbox-diagram" source={"flowchart LR\n  A[Safe] --> B[Drawing]"} />);`)}}, "App.tsx")
 	if err != nil {
 		t.Fatal(err)
