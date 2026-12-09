@@ -3,7 +3,7 @@ module github.com/nsgo-dev/nsgo-diagram
 go 1.27.3
 
 require (
-	github.com/firede/limu v0.5.1
+	github.com/firede/limu v0.5.2
 	github.com/nsgo-dev/nsgo v0.4.1-nightly.20261202.0.20261203125454-d5b6c7246029
 )
 
