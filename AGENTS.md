@@ -26,5 +26,6 @@ Run the commands in the [README](README.md#development) and keep them passing; a
 - At release time, fold `changelog.d/` into `CHANGELOG.md`; remove the published section once its GitHub Release is live.
 - Do not write or maintain roadmap files in the repository; track planned work and gaps in GitHub Issues.
 - Repair documents you touch instead of only appending to them.
+- `docs/public/` holds the guides nsgo.dev reads; keep `en/` and `zh/` equivalent, page for page, with the same `order`.
 - Keep `README.md` and `docs/readme/README.zh-CN.md` equivalent; everything else, including code comments, is English.
 - Keep documentation on the code branch and reconcile it during merges.

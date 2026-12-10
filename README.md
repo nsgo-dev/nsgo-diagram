@@ -36,6 +36,8 @@
   - Flowcharts, sequence, class, state and ER diagrams, Gantt charts, pies, mind maps, timelines and more, light or dark as the app shows.
   - Linked items open when pressed, tooltips show on hover, and a wide flowchart turns to run down in a narrow container.
 
+The [guides](docs/public/en/index.md) cover each in depth.
+
 ## Install
 
 ```sh
@@ -78,7 +80,7 @@ textview.TextView{Markdown: source, Plugins: []textview.Plugin{formula.Plugin()}
 textview.TextView{Markdown: source, Plugins: []textview.Plugin{diagram.Plugin()}}
 ```
 
-The same `Plugins` field works on `ui.TextView`, and `textview.Provide` gives plugins to every text view below a scope. A mermaid block still streaming in shows as code until it is complete, a copy takes its fenced source, and a diagram that fails to parse shows its source.
+The same `Plugins` field works on `ui.TextView`, and `textview.Provide` gives plugins to every text view below a scope. With a `StreamingCaret`, a mermaid block still streaming in shows as code until it is complete; a copy takes its fenced source, and a diagram that fails to parse shows its source.
 
 `formula.Plugin()` uses the default renderer; `formula.NewRenderer(formula.Fonts{…})` creates one with your own math, text and fallback fonts, and its `Plugin()` method typesets with them.
 
