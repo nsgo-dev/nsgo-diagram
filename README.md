@@ -129,7 +129,7 @@ Selecting a formula in a selectable text view and copying it writes its TeX betw
 
 ## TSX
 
-Import a `tsx` package for its effect in the Go host, next to NSGo's `tsx/textview` or `tsx/ui`. Both components register into the unified TSX module `"nsgo-rich"`, and `go tool nsgo check` writes `.nsgo/types/nsgo-rich.d.ts` with only the components your host registered:
+Import a `tsx` package for its effect in the Go host, next to [NSGo TSX](https://github.com/nsgo-dev/nsgo-tsx)'s `pkg/textview` or `pkg/ui`. Both components register into the unified TSX module `"nsgo-rich"`, and `go tool nsgo check` writes `.nsgo/types/nsgo-rich.d.ts` with only the components your host registered:
 
 ```go
 // Register both Formula and Diagram:

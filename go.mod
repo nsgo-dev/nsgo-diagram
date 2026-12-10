@@ -1,12 +1,13 @@
 module github.com/nsgo-dev/nsgo-rich
 
-go 1.27.3
+go 1.27.5
 
 require (
 	github.com/caelyreth/untie v0.5.1
 	github.com/ebitengine/purego v0.11.3
 	github.com/firede/limu v0.5.2
-	github.com/nsgo-dev/nsgo v0.4.1-nightly.20261202.0.20261203151709-5c4bbe35ba97
+	github.com/nsgo-dev/nsgo v0.6.0
+	github.com/nsgo-dev/nsgo-tsx v0.0.0-20261210061652-fee8faaba26b
 	golang.org/x/image v0.48.0
 )
 

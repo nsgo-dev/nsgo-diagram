@@ -5,7 +5,7 @@ group: Guides
 order: 24
 ---
 
-Import the `tsx` package for its effect in the Go host, next to NSGo's `tsx/textview` or `tsx/ui`:
+Import the `tsx` package for its effect in the Go host, next to [NSGo TSX](https://github.com/nsgo-dev/nsgo-tsx)'s `pkg/textview` or `pkg/ui`:
 
 ```go
 import _ "github.com/nsgo-dev/nsgo-rich/tsx"

@@ -9,12 +9,12 @@ import (
 	"time"
 
 	_ "github.com/nsgo-dev/nsgo"
+	"github.com/nsgo-dev/nsgo-tsx/pkg/bundler"
+	"github.com/nsgo-dev/nsgo-tsx/pkg/compiler"
+	_ "github.com/nsgo-dev/nsgo-tsx/pkg/textview"
+	"github.com/nsgo-dev/nsgo-tsx/pkg/tsx"
 	"github.com/nsgo-dev/nsgo/core"
 	"github.com/nsgo-dev/nsgo/nsgotest"
-	"github.com/nsgo-dev/nsgo/tsx"
-	"github.com/nsgo-dev/nsgo/tsx/bundler"
-	"github.com/nsgo-dev/nsgo/tsx/compiler"
-	_ "github.com/nsgo-dev/nsgo/tsx/textview"
 
 	richtsx "github.com/nsgo-dev/nsgo-rich/tsx"
 )

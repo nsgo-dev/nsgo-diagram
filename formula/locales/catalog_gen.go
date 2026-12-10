@@ -29,6 +29,8 @@ func In(locale string) Messages { return Messages{lang: Catalog.Match(locale)} }
 // For returns the messages in the language the app shows under cx
 // (i18n.Language), their times as the user reads them; a binding that
 // says them follows both as they change.
+//
+//go:noinline
 func For(cx *core.Scope) Messages {
 	msgs := In(i18n.Language(cx))
 	msgs.hc = cx.Env().LocaleSettings().HourCycle
@@ -36,8 +38,8 @@ func For(cx *core.Scope) Messages {
 }
 
 // Parameters names the parameters of each message that has some, by
-// its method, for the TSX declarations of the messages
-// (tsx.RegisterMessages).
+// its method, for code that calls the messages by name, such as a
+// binding that declares them to another language.
 var Parameters = map[string][]string{
 	"Fraction":          {"numerator", "denominator"},
 	"DividedBy":         {"numerator", "denominator"},
@@ -480,673 +482,35 @@ var keyOfText = [numTexts]string{
 }
 
 // textsEn are the messages without arguments in en.
-var textsEn = i18n.NewTexts(""+
-	"Formula"+
-	"hat"+
-	"bar"+
-	"tilde"+
-	"dot"+
-	"double dot"+
-	"vector arrow"+
-	"acute accent"+
-	"grave accent"+
-	"breve"+
-	"caron"+
-	"ring"+
-	"cedilla"+
-	"ogonek"+
-	"double acute accent"+
-	"overbrace"+
-	"underbrace"+
-	"overbracket"+
-	"underbracket"+
-	"overparen"+
-	"underparen"+
-	"overshell"+
-	"undershell"+
-	", "+
-	"; "+
-	"empty cell"+
-	"empty row"+
-	"missing content"+
-	"plus"+
-	"minus"+
-	"asterisk"+
-	"slash"+
-	"equals"+
-	"not equal to"+
-	"less than"+
-	"greater than"+
-	"less than or equal to"+
-	"greater than or equal to"+
-	"approximately equal to"+
-	"not approximately equal to"+
-	"equivalent to"+
-	"not equivalent to"+
-	"congruent to"+
-	"similar to"+
-	"not similar to"+
-	"plus or minus"+
-	"minus or plus"+
-	"times"+
-	"dot"+
-	"divided by"+
-	"infinity"+
-	"sum"+
-	"product"+
-	"coproduct"+
-	"integral"+
-	"double integral"+
-	"triple integral"+
-	"contour integral"+
-	"partial"+
-	"nabla"+
-	"square root"+
-	"for all"+
-	"there exists"+
-	"there does not exist"+
-	"element of"+
-	"not an element of"+
-	"contains"+
-	"does not contain"+
-	"intersection"+
-	"union"+
-	"and"+
-	"or"+
-	"not"+
-	"right arrow"+
-	"left arrow"+
-	"left right arrow"+
-	"implies"+
-	"implied by"+
-	"if and only if"+
-	"maps to"+
-	"up arrow"+
-	"down arrow"+
-	"subset of"+
-	"subset of or equal to"+
-	"superset of"+
-	"superset of or equal to"+
-	"not a subset of"+
-	"not a subset of or equal to"+
-	"perpendicular to"+
-	"parallel to"+
-	"angle"+
-	"composed with"+
-	"prime"+
-	"double prime"+
-	"triple prime"+
-	"left parenthesis"+
-	"right parenthesis"+
-	"left bracket"+
-	"right bracket"+
-	"left brace"+
-	"right brace"+
-	"vertical bar"+
-	"double vertical bar"+
-	"left angle bracket"+
-	"right angle bracket"+
-	"left ceiling"+
-	"right ceiling"+
-	"left floor"+
-	"right floor"+
-	"comma"+
-	"point"+
-	"colon"+
-	"semicolon"+
-	"factorial"+
-	"question mark"+
-	"percent"+
-	"ellipsis"+
-	"empty set"+
-	"sine"+
-	"cosine"+
-	"tangent"+
-	"cotangent"+
-	"secant"+
-	"cosecant"+
-	"hyperbolic sine"+
-	"hyperbolic cosine"+
-	"hyperbolic tangent"+
-	"logarithm"+
-	"natural logarithm"+
-	"exponential"+
-	"limit"+
-	"maximum"+
-	"minimum"+
-	"supremum"+
-	"infimum"+
-	"argument"+
-	"determinant"+
-	"greatest common divisor"+
-	"least common multiple"+
-	"modulo"+
-	"kernel"+
-	"dimension"+
-	"rank"+
-	"arg max"+
-	"arg min"+
-	"arcsine"+
-	"arccosine"+
-	"arctangent"+
-	"arccotangent"+
-	"hyperbolic cotangent"+
-	"hyperbolic secant"+
-	"hyperbolic cosecant"+
-	"degree"+
-	"homomorphisms"+
-	"common logarithm"+
-	"limit inferior"+
-	"limit superior"+
-	"probability"+
-	"probability limit"+
-	"direct limit"+
-	"inverse limit"+
-	"cardinal sine"+
-	"identity"+
-	"image"+
-	"trace",
+var textsEn = i18n.NewTexts("Formulahatbartildedotdouble dotvector arrowacute accentgrave accentbrevecaronringcedillaogonekdouble acute accentoverbraceunderbraceoverbracketunderbracketoverparenunderparenovershellundershell, ; empty cellempty rowmissing contentplusminusasteriskslashequalsnot equal toless thangreater thanless than or equal togreater than or equal toapproximately equal tonot approximately equal toequivalent tonot equivalent tocongruent tosimilar tonot similar toplus or minusminus or plustimesdotdivided byinfinitysumproductcoproductintegraldouble integraltriple integralcontour integralpartialnablasquare rootfor allthere existsthere does not existelement ofnot an element ofcontainsdoes not containintersectionunionandornotright arrowleft arrowleft right arrowimpliesimplied byif and only ifmaps toup arrowdown arrowsubset ofsubset of or equal tosuperset ofsuperset of or equal tonot a subset ofnot a subset of or equal toperpendicular toparallel toanglecomposed withprimedouble primetriple primeleft parenthesisright parenthesisleft bracketright bracketleft braceright bracevertical bardouble vertical barleft angle bracketright angle bracketleft ceilingright ceilingleft floorright floorcommapointcolonsemicolonfactorialquestion markpercentellipsisempty setsinecosinetangentcotangentsecantcosecanthyperbolic sinehyperbolic cosinehyperbolic tangentlogarithmnatural logarithmexponentiallimitmaximumminimumsupremuminfimumargumentdeterminantgreatest common divisorleast common multiplemodulokerneldimensionrankarg maxarg minarcsinearccosinearctangentarccotangenthyperbolic cotangenthyperbolic secanthyperbolic cosecantdegreehomomorphismscommon logarithmlimit inferiorlimit superiorprobabilityprobability limitdirect limitinverse limitcardinal sineidentityimagetrace",
 	[]uint16{
-		7,
-		3,
-		3,
-		5,
-		3,
-		10,
-		12,
-		12,
-		12,
-		5,
-		5,
-		4,
-		7,
-		6,
-		19,
-		9,
-		10,
-		11,
-		12,
-		9,
-		10,
-		9,
-		10,
-		2,
-		2,
-		10,
-		9,
-		15,
-		4,
-		5,
-		8,
-		5,
-		6,
-		12,
-		9,
-		12,
-		21,
-		24,
-		22,
-		26,
-		13,
-		17,
-		12,
-		10,
-		14,
-		13,
-		13,
-		5,
-		3,
-		10,
-		8,
-		3,
-		7,
-		9,
-		8,
-		15,
-		15,
-		16,
-		7,
-		5,
-		11,
-		7,
-		12,
-		20,
-		10,
-		17,
-		8,
-		16,
-		12,
-		5,
-		3,
-		2,
-		3,
-		11,
-		10,
-		16,
-		7,
-		10,
-		14,
-		7,
-		8,
-		10,
-		9,
-		21,
-		11,
-		23,
-		15,
-		27,
-		16,
-		11,
-		5,
-		13,
-		5,
-		12,
-		12,
-		16,
-		17,
-		12,
-		13,
-		10,
-		11,
-		12,
-		19,
-		18,
-		19,
-		12,
-		13,
-		10,
-		11,
-		5,
-		5,
-		5,
-		9,
-		9,
-		13,
-		7,
-		8,
-		9,
-		4,
-		6,
-		7,
-		9,
-		6,
-		8,
-		15,
-		17,
-		18,
-		9,
-		17,
-		11,
-		5,
-		7,
-		7,
-		8,
-		7,
-		8,
-		11,
-		23,
-		21,
-		6,
-		6,
-		9,
-		4,
-		7,
-		7,
-		7,
-		9,
-		10,
-		12,
-		20,
-		17,
-		19,
-		6,
-		13,
-		16,
-		14,
-		14,
-		11,
-		17,
-		12,
-		13,
-		13,
-		8,
-		5,
-		5,
+		7, 3, 3, 5, 3, 10, 12, 12, 12, 5, 5, 4, 7, 6, 19, 9,
+		10, 11, 12, 9, 10, 9, 10, 2, 2, 10, 9, 15, 4, 5, 8, 5,
+		6, 12, 9, 12, 21, 24, 22, 26, 13, 17, 12, 10, 14, 13, 13, 5,
+		3, 10, 8, 3, 7, 9, 8, 15, 15, 16, 7, 5, 11, 7, 12, 20,
+		10, 17, 8, 16, 12, 5, 3, 2, 3, 11, 10, 16, 7, 10, 14, 7,
+		8, 10, 9, 21, 11, 23, 15, 27, 16, 11, 5, 13, 5, 12, 12, 16,
+		17, 12, 13, 10, 11, 12, 19, 18, 19, 12, 13, 10, 11, 5, 5, 5,
+		9, 9, 13, 7, 8, 9, 4, 6, 7, 9, 6, 8, 15, 17, 18, 9,
+		17, 11, 5, 7, 7, 8, 7, 8, 11, 23, 21, 6, 6, 9, 4, 7,
+		7, 7, 9, 10, 12, 20, 17, 19, 6, 13, 16, 14, 14, 11, 17, 12,
+		13, 13, 8, 5, 5,
 	})
 
 // textsZhHans are the messages without arguments in zh-Hans.
-var textsZhHans = i18n.NewTexts(""+
-	"公式"+
-	"尖帽"+
-	"横线"+
-	"波浪号"+
-	"点"+
-	"双点"+
-	"向量箭头"+
-	"锐音符"+
-	"抑音符"+
-	"短音符"+
-	"抑扬符"+
-	"圆圈"+
-	"下加符"+
-	"反尾形符"+
-	"双锐音符"+
-	"上花括号"+
-	"下花括号"+
-	"上方括号"+
-	"下方括号"+
-	"上圆括号"+
-	"下圆括号"+
-	"上龟甲括号"+
-	"下龟甲括号"+
-	"，"+
-	"；"+
-	"空单元格"+
-	"空行"+
-	"缺少内容"+
-	"加"+
-	"减"+
-	"星号"+
-	"斜线"+
-	"等于"+
-	"不等于"+
-	"小于"+
-	"大于"+
-	"小于或等于"+
-	"大于或等于"+
-	"约等于"+
-	"不约等于"+
-	"恒等于"+
-	"不恒等于"+
-	"全等于"+
-	"相似于"+
-	"不相似于"+
-	"正负"+
-	"负正"+
-	"乘"+
-	"点乘"+
-	"除以"+
-	"无穷大"+
-	"求和"+
-	"连乘"+
-	"余积"+
-	"积分"+
-	"二重积分"+
-	"三重积分"+
-	"环路积分"+
-	"偏"+
-	"梯度算子"+
-	"根号"+
-	"对于所有"+
-	"存在"+
-	"不存在"+
-	"属于"+
-	"不属于"+
-	"包含元素"+
-	"不包含元素"+
-	"交"+
-	"并"+
-	"且"+
-	"或"+
-	"非"+
-	"右箭头"+
-	"左箭头"+
-	"左右箭头"+
-	"推出"+
-	"由…推出"+
-	"当且仅当"+
-	"映射到"+
-	"上箭头"+
-	"下箭头"+
-	"真包含于"+
-	"包含于"+
-	"真包含"+
-	"包含"+
-	"不真包含于"+
-	"不包含于"+
-	"垂直于"+
-	"平行于"+
-	"角"+
-	"复合"+
-	"撇"+
-	"双撇"+
-	"三撇"+
-	"左括号"+
-	"右括号"+
-	"左方括号"+
-	"右方括号"+
-	"左花括号"+
-	"右花括号"+
-	"竖线"+
-	"双竖线"+
-	"左尖括号"+
-	"右尖括号"+
-	"左上取整"+
-	"右上取整"+
-	"左下取整"+
-	"右下取整"+
-	"逗号"+
-	"点"+
-	"冒号"+
-	"分号"+
-	"阶乘"+
-	"问号"+
-	"百分号"+
-	"省略号"+
-	"空集"+
-	"正弦"+
-	"余弦"+
-	"正切"+
-	"余切"+
-	"正割"+
-	"余割"+
-	"双曲正弦"+
-	"双曲余弦"+
-	"双曲正切"+
-	"对数"+
-	"自然对数"+
-	"指数"+
-	"极限"+
-	"最大值"+
-	"最小值"+
-	"上确界"+
-	"下确界"+
-	"辐角"+
-	"行列式"+
-	"最大公约数"+
-	"最小公倍数"+
-	"模"+
-	"核"+
-	"维数"+
-	"秩"+
-	"最大值点"+
-	"最小值点"+
-	"反正弦"+
-	"反余弦"+
-	"反正切"+
-	"反余切"+
-	"双曲余切"+
-	"双曲正割"+
-	"双曲余割"+
-	"次数"+
-	"同态"+
-	"常用对数"+
-	"下极限"+
-	"上极限"+
-	"概率"+
-	"依概率极限"+
-	"正向极限"+
-	"逆向极限"+
-	"抽样函数"+
-	"恒等映射"+
-	"像"+
-	"迹",
+var textsZhHans = i18n.NewTexts("公式尖帽横线波浪号点双点向量箭头锐音符抑音符短音符抑扬符圆圈下加符反尾形符双锐音符上花括号下花括号上方括号下方括号上圆括号下圆括号上龟甲括号下龟甲括号，；空单元格空行缺少内容加减星号斜线等于不等于小于大于小于或等于大于或等于约等于不约等于恒等于不恒等于全等于相似于不相似于正负负正乘点乘除以无穷大求和连乘余积积分二重积分三重积分环路积分偏梯度算子根号对于所有存在不存在属于不属于包含元素不包含元素交并且或非右箭头左箭头左右箭头推出由…推出当且仅当映射到上箭头下箭头真包含于包含于真包含包含不真包含于不包含于垂直于平行于角复合撇双撇三撇左括号右括号左方括号右方括号左花括号右花括号竖线双竖线左尖括号右尖括号左上取整右上取整左下取整右下取整逗号点冒号分号阶乘问号百分号省略号空集正弦余弦正切余切正割余割双曲正弦双曲余弦双曲正切对数自然对数指数极限最大值最小值上确界下确界辐角行列式最大公约数最小公倍数模核维数秩最大值点最小值点反正弦反余弦反正切反余切双曲余切双曲正割双曲余割次数同态常用对数下极限上极限概率依概率极限正向极限逆向极限抽样函数恒等映射像迹",
 	[]uint16{
-		6,
-		6,
-		6,
-		9,
-		3,
-		6,
-		12,
-		9,
-		9,
-		9,
-		9,
-		6,
-		9,
-		12,
-		12,
-		12,
-		12,
-		12,
-		12,
-		12,
-		12,
-		15,
-		15,
-		3,
-		3,
-		12,
-		6,
-		12,
-		3,
-		3,
-		6,
-		6,
-		6,
-		9,
-		6,
-		6,
-		15,
-		15,
-		9,
-		12,
-		9,
-		12,
-		9,
-		9,
-		12,
-		6,
-		6,
-		3,
-		6,
-		6,
-		9,
-		6,
-		6,
-		6,
-		6,
-		12,
-		12,
-		12,
-		3,
-		12,
-		6,
-		12,
-		6,
-		9,
-		6,
-		9,
-		12,
-		15,
-		3,
-		3,
-		3,
-		3,
-		3,
-		9,
-		9,
-		12,
-		6,
-		12,
-		12,
-		9,
-		9,
-		9,
-		12,
-		9,
-		9,
-		6,
-		15,
-		12,
-		9,
-		9,
-		3,
-		6,
-		3,
-		6,
-		6,
-		9,
-		9,
-		12,
-		12,
-		12,
-		12,
-		6,
-		9,
-		12,
-		12,
-		12,
-		12,
-		12,
-		12,
-		6,
-		3,
-		6,
-		6,
-		6,
-		6,
-		9,
-		9,
-		6,
-		6,
-		6,
-		6,
-		6,
-		6,
-		6,
-		12,
-		12,
-		12,
-		6,
-		12,
-		6,
-		6,
-		9,
-		9,
-		9,
-		9,
-		6,
-		9,
-		15,
-		15,
-		3,
-		3,
-		6,
-		3,
-		12,
-		12,
-		9,
-		9,
-		9,
-		9,
-		12,
-		12,
-		12,
-		6,
-		6,
-		12,
-		9,
-		9,
-		6,
-		15,
-		12,
-		12,
-		12,
-		12,
-		3,
-		3,
+		6, 6, 6, 9, 3, 6, 12, 9, 9, 9, 9, 6, 9, 12, 12, 12,
+		12, 12, 12, 12, 12, 15, 15, 3, 3, 12, 6, 12, 3, 3, 6, 6,
+		6, 9, 6, 6, 15, 15, 9, 12, 9, 12, 9, 9, 12, 6, 6, 3,
+		6, 6, 9, 6, 6, 6, 6, 12, 12, 12, 3, 12, 6, 12, 6, 9,
+		6, 9, 12, 15, 3, 3, 3, 3, 3, 9, 9, 12, 6, 12, 12, 9,
+		9, 9, 12, 9, 9, 6, 15, 12, 9, 9, 3, 6, 3, 6, 6, 9,
+		9, 12, 12, 12, 12, 6, 9, 12, 12, 12, 12, 12, 12, 6, 3, 6,
+		6, 6, 6, 9, 9, 6, 6, 6, 6, 6, 6, 6, 12, 12, 12, 6,
+		12, 6, 6, 9, 9, 9, 9, 6, 9, 15, 15, 3, 3, 6, 3, 12,
+		12, 9, 9, 9, 9, 12, 12, 12, 6, 6, 12, 9, 9, 6, 15, 12,
+		12, 12, 12, 3, 3,
 	})
 
 // texts returns the messages without arguments in lang, nil for a
@@ -1167,6 +531,8 @@ var suppliedTexts = map[string]*[numTexts]string{}
 
 // text says the message without arguments at i in the language of msgs,
 // else of the languages it falls back to, else of the source.
+//
+//go:noinline
 func (msgs Messages) text(i int) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, textsEn.At(i))
@@ -1184,6 +550,14 @@ func (msgs Messages) text(i int) string {
 			}
 		}
 	}
+}
+
+// textFor says the message without arguments at i in the language the app
+// shows under cx.
+//
+//go:noinline
+func textFor(cx *core.Scope, i int) string {
+	return In(i18n.Language(cx)).text(i)
 }
 
 // Supply adds the messages t has in lang to the catalog, over its own.
@@ -1352,7 +726,7 @@ func (msgs Messages) arg(s string) string {
 // in the language the app shows under cx.
 //
 // What assistive technology calls a formula it cannot describe, such as an empty one.
-func Formula(cx *core.Scope) string { return For(cx).Formula() }
+func Formula(cx *core.Scope) string { return textFor(cx, textFormula) }
 
 // Formula is the package's Formula in the language of msgs.
 func (msgs Messages) Formula() string { return msgs.text(textFormula) }
@@ -1897,154 +1271,154 @@ func (msgs Messages) AccentMark(mark string) string {
 
 // AccentHat says "hat"
 // in the language the app shows under cx.
-func AccentHat(cx *core.Scope) string { return For(cx).AccentHat() }
+func AccentHat(cx *core.Scope) string { return textFor(cx, textAccentHat) }
 
 // AccentHat is the package's AccentHat in the language of msgs.
 func (msgs Messages) AccentHat() string { return msgs.text(textAccentHat) }
 
 // AccentBar says "bar"
 // in the language the app shows under cx.
-func AccentBar(cx *core.Scope) string { return For(cx).AccentBar() }
+func AccentBar(cx *core.Scope) string { return textFor(cx, textAccentBar) }
 
 // AccentBar is the package's AccentBar in the language of msgs.
 func (msgs Messages) AccentBar() string { return msgs.text(textAccentBar) }
 
 // AccentTilde says "tilde"
 // in the language the app shows under cx.
-func AccentTilde(cx *core.Scope) string { return For(cx).AccentTilde() }
+func AccentTilde(cx *core.Scope) string { return textFor(cx, textAccentTilde) }
 
 // AccentTilde is the package's AccentTilde in the language of msgs.
 func (msgs Messages) AccentTilde() string { return msgs.text(textAccentTilde) }
 
 // AccentDot says "dot"
 // in the language the app shows under cx.
-func AccentDot(cx *core.Scope) string { return For(cx).AccentDot() }
+func AccentDot(cx *core.Scope) string { return textFor(cx, textAccentDot) }
 
 // AccentDot is the package's AccentDot in the language of msgs.
 func (msgs Messages) AccentDot() string { return msgs.text(textAccentDot) }
 
 // AccentDoubleDot says "double dot"
 // in the language the app shows under cx.
-func AccentDoubleDot(cx *core.Scope) string { return For(cx).AccentDoubleDot() }
+func AccentDoubleDot(cx *core.Scope) string { return textFor(cx, textAccentDoubleDot) }
 
 // AccentDoubleDot is the package's AccentDoubleDot in the language of msgs.
 func (msgs Messages) AccentDoubleDot() string { return msgs.text(textAccentDoubleDot) }
 
 // AccentVector says "vector arrow"
 // in the language the app shows under cx.
-func AccentVector(cx *core.Scope) string { return For(cx).AccentVector() }
+func AccentVector(cx *core.Scope) string { return textFor(cx, textAccentVector) }
 
 // AccentVector is the package's AccentVector in the language of msgs.
 func (msgs Messages) AccentVector() string { return msgs.text(textAccentVector) }
 
 // AccentAcute says "acute accent"
 // in the language the app shows under cx.
-func AccentAcute(cx *core.Scope) string { return For(cx).AccentAcute() }
+func AccentAcute(cx *core.Scope) string { return textFor(cx, textAccentAcute) }
 
 // AccentAcute is the package's AccentAcute in the language of msgs.
 func (msgs Messages) AccentAcute() string { return msgs.text(textAccentAcute) }
 
 // AccentGrave says "grave accent"
 // in the language the app shows under cx.
-func AccentGrave(cx *core.Scope) string { return For(cx).AccentGrave() }
+func AccentGrave(cx *core.Scope) string { return textFor(cx, textAccentGrave) }
 
 // AccentGrave is the package's AccentGrave in the language of msgs.
 func (msgs Messages) AccentGrave() string { return msgs.text(textAccentGrave) }
 
 // AccentBreve says "breve"
 // in the language the app shows under cx.
-func AccentBreve(cx *core.Scope) string { return For(cx).AccentBreve() }
+func AccentBreve(cx *core.Scope) string { return textFor(cx, textAccentBreve) }
 
 // AccentBreve is the package's AccentBreve in the language of msgs.
 func (msgs Messages) AccentBreve() string { return msgs.text(textAccentBreve) }
 
 // AccentCaron says "caron"
 // in the language the app shows under cx.
-func AccentCaron(cx *core.Scope) string { return For(cx).AccentCaron() }
+func AccentCaron(cx *core.Scope) string { return textFor(cx, textAccentCaron) }
 
 // AccentCaron is the package's AccentCaron in the language of msgs.
 func (msgs Messages) AccentCaron() string { return msgs.text(textAccentCaron) }
 
 // AccentRing says "ring"
 // in the language the app shows under cx.
-func AccentRing(cx *core.Scope) string { return For(cx).AccentRing() }
+func AccentRing(cx *core.Scope) string { return textFor(cx, textAccentRing) }
 
 // AccentRing is the package's AccentRing in the language of msgs.
 func (msgs Messages) AccentRing() string { return msgs.text(textAccentRing) }
 
 // AccentCedilla says "cedilla"
 // in the language the app shows under cx.
-func AccentCedilla(cx *core.Scope) string { return For(cx).AccentCedilla() }
+func AccentCedilla(cx *core.Scope) string { return textFor(cx, textAccentCedilla) }
 
 // AccentCedilla is the package's AccentCedilla in the language of msgs.
 func (msgs Messages) AccentCedilla() string { return msgs.text(textAccentCedilla) }
 
 // AccentOgonek says "ogonek"
 // in the language the app shows under cx.
-func AccentOgonek(cx *core.Scope) string { return For(cx).AccentOgonek() }
+func AccentOgonek(cx *core.Scope) string { return textFor(cx, textAccentOgonek) }
 
 // AccentOgonek is the package's AccentOgonek in the language of msgs.
 func (msgs Messages) AccentOgonek() string { return msgs.text(textAccentOgonek) }
 
 // AccentDoubleAcute says "double acute accent"
 // in the language the app shows under cx.
-func AccentDoubleAcute(cx *core.Scope) string { return For(cx).AccentDoubleAcute() }
+func AccentDoubleAcute(cx *core.Scope) string { return textFor(cx, textAccentDoubleAcute) }
 
 // AccentDoubleAcute is the package's AccentDoubleAcute in the language of msgs.
 func (msgs Messages) AccentDoubleAcute() string { return msgs.text(textAccentDoubleAcute) }
 
 // Overbrace says "overbrace"
 // in the language the app shows under cx.
-func Overbrace(cx *core.Scope) string { return For(cx).Overbrace() }
+func Overbrace(cx *core.Scope) string { return textFor(cx, textOverbrace) }
 
 // Overbrace is the package's Overbrace in the language of msgs.
 func (msgs Messages) Overbrace() string { return msgs.text(textOverbrace) }
 
 // Underbrace says "underbrace"
 // in the language the app shows under cx.
-func Underbrace(cx *core.Scope) string { return For(cx).Underbrace() }
+func Underbrace(cx *core.Scope) string { return textFor(cx, textUnderbrace) }
 
 // Underbrace is the package's Underbrace in the language of msgs.
 func (msgs Messages) Underbrace() string { return msgs.text(textUnderbrace) }
 
 // Overbracket says "overbracket"
 // in the language the app shows under cx.
-func Overbracket(cx *core.Scope) string { return For(cx).Overbracket() }
+func Overbracket(cx *core.Scope) string { return textFor(cx, textOverbracket) }
 
 // Overbracket is the package's Overbracket in the language of msgs.
 func (msgs Messages) Overbracket() string { return msgs.text(textOverbracket) }
 
 // Underbracket says "underbracket"
 // in the language the app shows under cx.
-func Underbracket(cx *core.Scope) string { return For(cx).Underbracket() }
+func Underbracket(cx *core.Scope) string { return textFor(cx, textUnderbracket) }
 
 // Underbracket is the package's Underbracket in the language of msgs.
 func (msgs Messages) Underbracket() string { return msgs.text(textUnderbracket) }
 
 // Overparen says "overparen"
 // in the language the app shows under cx.
-func Overparen(cx *core.Scope) string { return For(cx).Overparen() }
+func Overparen(cx *core.Scope) string { return textFor(cx, textOverparen) }
 
 // Overparen is the package's Overparen in the language of msgs.
 func (msgs Messages) Overparen() string { return msgs.text(textOverparen) }
 
 // Underparen says "underparen"
 // in the language the app shows under cx.
-func Underparen(cx *core.Scope) string { return For(cx).Underparen() }
+func Underparen(cx *core.Scope) string { return textFor(cx, textUnderparen) }
 
 // Underparen is the package's Underparen in the language of msgs.
 func (msgs Messages) Underparen() string { return msgs.text(textUnderparen) }
 
 // Overshell says "overshell"
 // in the language the app shows under cx.
-func Overshell(cx *core.Scope) string { return For(cx).Overshell() }
+func Overshell(cx *core.Scope) string { return textFor(cx, textOvershell) }
 
 // Overshell is the package's Overshell in the language of msgs.
 func (msgs Messages) Overshell() string { return msgs.text(textOvershell) }
 
 // Undershell says "undershell"
 // in the language the app shows under cx.
-func Undershell(cx *core.Scope) string { return For(cx).Undershell() }
+func Undershell(cx *core.Scope) string { return textFor(cx, textUndershell) }
 
 // Undershell is the package's Undershell in the language of msgs.
 func (msgs Messages) Undershell() string { return msgs.text(textUndershell) }
@@ -2387,7 +1761,7 @@ func (msgs Messages) Row(index int, cells string) string {
 // in the language the app shows under cx.
 //
 // What separates the cells of a row spoken.
-func CellSeparator(cx *core.Scope) string { return For(cx).CellSeparator() }
+func CellSeparator(cx *core.Scope) string { return textFor(cx, textCellSeparator) }
 
 // CellSeparator is the package's CellSeparator in the language of msgs.
 func (msgs Messages) CellSeparator() string { return msgs.text(textCellSeparator) }
@@ -2396,21 +1770,21 @@ func (msgs Messages) CellSeparator() string { return msgs.text(textCellSeparator
 // in the language the app shows under cx.
 //
 // What separates the rows of a table spoken.
-func RowSeparator(cx *core.Scope) string { return For(cx).RowSeparator() }
+func RowSeparator(cx *core.Scope) string { return textFor(cx, textRowSeparator) }
 
 // RowSeparator is the package's RowSeparator in the language of msgs.
 func (msgs Messages) RowSeparator() string { return msgs.text(textRowSeparator) }
 
 // EmptyCell says "empty cell"
 // in the language the app shows under cx.
-func EmptyCell(cx *core.Scope) string { return For(cx).EmptyCell() }
+func EmptyCell(cx *core.Scope) string { return textFor(cx, textEmptyCell) }
 
 // EmptyCell is the package's EmptyCell in the language of msgs.
 func (msgs Messages) EmptyCell() string { return msgs.text(textEmptyCell) }
 
 // EmptyRow says "empty row"
 // in the language the app shows under cx.
-func EmptyRow(cx *core.Scope) string { return For(cx).EmptyRow() }
+func EmptyRow(cx *core.Scope) string { return textFor(cx, textEmptyRow) }
 
 // EmptyRow is the package's EmptyRow in the language of msgs.
 func (msgs Messages) EmptyRow() string { return msgs.text(textEmptyRow) }
@@ -2463,7 +1837,7 @@ func (msgs Messages) Error(source string) string {
 
 // Missing says "missing content"
 // in the language the app shows under cx.
-func Missing(cx *core.Scope) string { return For(cx).Missing() }
+func Missing(cx *core.Scope) string { return textFor(cx, textMissing) }
 
 // Missing is the package's Missing in the language of msgs.
 func (msgs Messages) Missing() string { return msgs.text(textMissing) }
@@ -2606,882 +1980,882 @@ func (msgs Messages) Fraktur(letter string) string {
 
 // SymPlus says "plus"
 // in the language the app shows under cx.
-func SymPlus(cx *core.Scope) string { return For(cx).SymPlus() }
+func SymPlus(cx *core.Scope) string { return textFor(cx, textSymPlus) }
 
 // SymPlus is the package's SymPlus in the language of msgs.
 func (msgs Messages) SymPlus() string { return msgs.text(textSymPlus) }
 
 // SymMinus says "minus"
 // in the language the app shows under cx.
-func SymMinus(cx *core.Scope) string { return For(cx).SymMinus() }
+func SymMinus(cx *core.Scope) string { return textFor(cx, textSymMinus) }
 
 // SymMinus is the package's SymMinus in the language of msgs.
 func (msgs Messages) SymMinus() string { return msgs.text(textSymMinus) }
 
 // SymAsterisk says "asterisk"
 // in the language the app shows under cx.
-func SymAsterisk(cx *core.Scope) string { return For(cx).SymAsterisk() }
+func SymAsterisk(cx *core.Scope) string { return textFor(cx, textSymAsterisk) }
 
 // SymAsterisk is the package's SymAsterisk in the language of msgs.
 func (msgs Messages) SymAsterisk() string { return msgs.text(textSymAsterisk) }
 
 // SymSlash says "slash"
 // in the language the app shows under cx.
-func SymSlash(cx *core.Scope) string { return For(cx).SymSlash() }
+func SymSlash(cx *core.Scope) string { return textFor(cx, textSymSlash) }
 
 // SymSlash is the package's SymSlash in the language of msgs.
 func (msgs Messages) SymSlash() string { return msgs.text(textSymSlash) }
 
 // SymEquals says "equals"
 // in the language the app shows under cx.
-func SymEquals(cx *core.Scope) string { return For(cx).SymEquals() }
+func SymEquals(cx *core.Scope) string { return textFor(cx, textSymEquals) }
 
 // SymEquals is the package's SymEquals in the language of msgs.
 func (msgs Messages) SymEquals() string { return msgs.text(textSymEquals) }
 
 // SymNotEqual says "not equal to"
 // in the language the app shows under cx.
-func SymNotEqual(cx *core.Scope) string { return For(cx).SymNotEqual() }
+func SymNotEqual(cx *core.Scope) string { return textFor(cx, textSymNotEqual) }
 
 // SymNotEqual is the package's SymNotEqual in the language of msgs.
 func (msgs Messages) SymNotEqual() string { return msgs.text(textSymNotEqual) }
 
 // SymLessThan says "less than"
 // in the language the app shows under cx.
-func SymLessThan(cx *core.Scope) string { return For(cx).SymLessThan() }
+func SymLessThan(cx *core.Scope) string { return textFor(cx, textSymLessThan) }
 
 // SymLessThan is the package's SymLessThan in the language of msgs.
 func (msgs Messages) SymLessThan() string { return msgs.text(textSymLessThan) }
 
 // SymGreaterThan says "greater than"
 // in the language the app shows under cx.
-func SymGreaterThan(cx *core.Scope) string { return For(cx).SymGreaterThan() }
+func SymGreaterThan(cx *core.Scope) string { return textFor(cx, textSymGreaterThan) }
 
 // SymGreaterThan is the package's SymGreaterThan in the language of msgs.
 func (msgs Messages) SymGreaterThan() string { return msgs.text(textSymGreaterThan) }
 
 // SymLessOrEqual says "less than or equal to"
 // in the language the app shows under cx.
-func SymLessOrEqual(cx *core.Scope) string { return For(cx).SymLessOrEqual() }
+func SymLessOrEqual(cx *core.Scope) string { return textFor(cx, textSymLessOrEqual) }
 
 // SymLessOrEqual is the package's SymLessOrEqual in the language of msgs.
 func (msgs Messages) SymLessOrEqual() string { return msgs.text(textSymLessOrEqual) }
 
 // SymGreaterOrEqual says "greater than or equal to"
 // in the language the app shows under cx.
-func SymGreaterOrEqual(cx *core.Scope) string { return For(cx).SymGreaterOrEqual() }
+func SymGreaterOrEqual(cx *core.Scope) string { return textFor(cx, textSymGreaterOrEqual) }
 
 // SymGreaterOrEqual is the package's SymGreaterOrEqual in the language of msgs.
 func (msgs Messages) SymGreaterOrEqual() string { return msgs.text(textSymGreaterOrEqual) }
 
 // SymApproximately says "approximately equal to"
 // in the language the app shows under cx.
-func SymApproximately(cx *core.Scope) string { return For(cx).SymApproximately() }
+func SymApproximately(cx *core.Scope) string { return textFor(cx, textSymApproximately) }
 
 // SymApproximately is the package's SymApproximately in the language of msgs.
 func (msgs Messages) SymApproximately() string { return msgs.text(textSymApproximately) }
 
 // SymNotApproximately says "not approximately equal to"
 // in the language the app shows under cx.
-func SymNotApproximately(cx *core.Scope) string { return For(cx).SymNotApproximately() }
+func SymNotApproximately(cx *core.Scope) string { return textFor(cx, textSymNotApproximately) }
 
 // SymNotApproximately is the package's SymNotApproximately in the language of msgs.
 func (msgs Messages) SymNotApproximately() string { return msgs.text(textSymNotApproximately) }
 
 // SymEquivalent says "equivalent to"
 // in the language the app shows under cx.
-func SymEquivalent(cx *core.Scope) string { return For(cx).SymEquivalent() }
+func SymEquivalent(cx *core.Scope) string { return textFor(cx, textSymEquivalent) }
 
 // SymEquivalent is the package's SymEquivalent in the language of msgs.
 func (msgs Messages) SymEquivalent() string { return msgs.text(textSymEquivalent) }
 
 // SymNotEquivalent says "not equivalent to"
 // in the language the app shows under cx.
-func SymNotEquivalent(cx *core.Scope) string { return For(cx).SymNotEquivalent() }
+func SymNotEquivalent(cx *core.Scope) string { return textFor(cx, textSymNotEquivalent) }
 
 // SymNotEquivalent is the package's SymNotEquivalent in the language of msgs.
 func (msgs Messages) SymNotEquivalent() string { return msgs.text(textSymNotEquivalent) }
 
 // SymCongruent says "congruent to"
 // in the language the app shows under cx.
-func SymCongruent(cx *core.Scope) string { return For(cx).SymCongruent() }
+func SymCongruent(cx *core.Scope) string { return textFor(cx, textSymCongruent) }
 
 // SymCongruent is the package's SymCongruent in the language of msgs.
 func (msgs Messages) SymCongruent() string { return msgs.text(textSymCongruent) }
 
 // SymSimilar says "similar to"
 // in the language the app shows under cx.
-func SymSimilar(cx *core.Scope) string { return For(cx).SymSimilar() }
+func SymSimilar(cx *core.Scope) string { return textFor(cx, textSymSimilar) }
 
 // SymSimilar is the package's SymSimilar in the language of msgs.
 func (msgs Messages) SymSimilar() string { return msgs.text(textSymSimilar) }
 
 // SymNotSimilar says "not similar to"
 // in the language the app shows under cx.
-func SymNotSimilar(cx *core.Scope) string { return For(cx).SymNotSimilar() }
+func SymNotSimilar(cx *core.Scope) string { return textFor(cx, textSymNotSimilar) }
 
 // SymNotSimilar is the package's SymNotSimilar in the language of msgs.
 func (msgs Messages) SymNotSimilar() string { return msgs.text(textSymNotSimilar) }
 
 // SymPlusMinus says "plus or minus"
 // in the language the app shows under cx.
-func SymPlusMinus(cx *core.Scope) string { return For(cx).SymPlusMinus() }
+func SymPlusMinus(cx *core.Scope) string { return textFor(cx, textSymPlusMinus) }
 
 // SymPlusMinus is the package's SymPlusMinus in the language of msgs.
 func (msgs Messages) SymPlusMinus() string { return msgs.text(textSymPlusMinus) }
 
 // SymMinusPlus says "minus or plus"
 // in the language the app shows under cx.
-func SymMinusPlus(cx *core.Scope) string { return For(cx).SymMinusPlus() }
+func SymMinusPlus(cx *core.Scope) string { return textFor(cx, textSymMinusPlus) }
 
 // SymMinusPlus is the package's SymMinusPlus in the language of msgs.
 func (msgs Messages) SymMinusPlus() string { return msgs.text(textSymMinusPlus) }
 
 // SymTimes says "times"
 // in the language the app shows under cx.
-func SymTimes(cx *core.Scope) string { return For(cx).SymTimes() }
+func SymTimes(cx *core.Scope) string { return textFor(cx, textSymTimes) }
 
 // SymTimes is the package's SymTimes in the language of msgs.
 func (msgs Messages) SymTimes() string { return msgs.text(textSymTimes) }
 
 // SymDot says "dot"
 // in the language the app shows under cx.
-func SymDot(cx *core.Scope) string { return For(cx).SymDot() }
+func SymDot(cx *core.Scope) string { return textFor(cx, textSymDot) }
 
 // SymDot is the package's SymDot in the language of msgs.
 func (msgs Messages) SymDot() string { return msgs.text(textSymDot) }
 
 // SymDividedSign says "divided by"
 // in the language the app shows under cx.
-func SymDividedSign(cx *core.Scope) string { return For(cx).SymDividedSign() }
+func SymDividedSign(cx *core.Scope) string { return textFor(cx, textSymDividedSign) }
 
 // SymDividedSign is the package's SymDividedSign in the language of msgs.
 func (msgs Messages) SymDividedSign() string { return msgs.text(textSymDividedSign) }
 
 // SymInfinity says "infinity"
 // in the language the app shows under cx.
-func SymInfinity(cx *core.Scope) string { return For(cx).SymInfinity() }
+func SymInfinity(cx *core.Scope) string { return textFor(cx, textSymInfinity) }
 
 // SymInfinity is the package's SymInfinity in the language of msgs.
 func (msgs Messages) SymInfinity() string { return msgs.text(textSymInfinity) }
 
 // SymSum says "sum"
 // in the language the app shows under cx.
-func SymSum(cx *core.Scope) string { return For(cx).SymSum() }
+func SymSum(cx *core.Scope) string { return textFor(cx, textSymSum) }
 
 // SymSum is the package's SymSum in the language of msgs.
 func (msgs Messages) SymSum() string { return msgs.text(textSymSum) }
 
 // SymProduct says "product"
 // in the language the app shows under cx.
-func SymProduct(cx *core.Scope) string { return For(cx).SymProduct() }
+func SymProduct(cx *core.Scope) string { return textFor(cx, textSymProduct) }
 
 // SymProduct is the package's SymProduct in the language of msgs.
 func (msgs Messages) SymProduct() string { return msgs.text(textSymProduct) }
 
 // SymCoproduct says "coproduct"
 // in the language the app shows under cx.
-func SymCoproduct(cx *core.Scope) string { return For(cx).SymCoproduct() }
+func SymCoproduct(cx *core.Scope) string { return textFor(cx, textSymCoproduct) }
 
 // SymCoproduct is the package's SymCoproduct in the language of msgs.
 func (msgs Messages) SymCoproduct() string { return msgs.text(textSymCoproduct) }
 
 // SymIntegral says "integral"
 // in the language the app shows under cx.
-func SymIntegral(cx *core.Scope) string { return For(cx).SymIntegral() }
+func SymIntegral(cx *core.Scope) string { return textFor(cx, textSymIntegral) }
 
 // SymIntegral is the package's SymIntegral in the language of msgs.
 func (msgs Messages) SymIntegral() string { return msgs.text(textSymIntegral) }
 
 // SymDoubleIntegral says "double integral"
 // in the language the app shows under cx.
-func SymDoubleIntegral(cx *core.Scope) string { return For(cx).SymDoubleIntegral() }
+func SymDoubleIntegral(cx *core.Scope) string { return textFor(cx, textSymDoubleIntegral) }
 
 // SymDoubleIntegral is the package's SymDoubleIntegral in the language of msgs.
 func (msgs Messages) SymDoubleIntegral() string { return msgs.text(textSymDoubleIntegral) }
 
 // SymTripleIntegral says "triple integral"
 // in the language the app shows under cx.
-func SymTripleIntegral(cx *core.Scope) string { return For(cx).SymTripleIntegral() }
+func SymTripleIntegral(cx *core.Scope) string { return textFor(cx, textSymTripleIntegral) }
 
 // SymTripleIntegral is the package's SymTripleIntegral in the language of msgs.
 func (msgs Messages) SymTripleIntegral() string { return msgs.text(textSymTripleIntegral) }
 
 // SymContourIntegral says "contour integral"
 // in the language the app shows under cx.
-func SymContourIntegral(cx *core.Scope) string { return For(cx).SymContourIntegral() }
+func SymContourIntegral(cx *core.Scope) string { return textFor(cx, textSymContourIntegral) }
 
 // SymContourIntegral is the package's SymContourIntegral in the language of msgs.
 func (msgs Messages) SymContourIntegral() string { return msgs.text(textSymContourIntegral) }
 
 // SymPartial says "partial"
 // in the language the app shows under cx.
-func SymPartial(cx *core.Scope) string { return For(cx).SymPartial() }
+func SymPartial(cx *core.Scope) string { return textFor(cx, textSymPartial) }
 
 // SymPartial is the package's SymPartial in the language of msgs.
 func (msgs Messages) SymPartial() string { return msgs.text(textSymPartial) }
 
 // SymNabla says "nabla"
 // in the language the app shows under cx.
-func SymNabla(cx *core.Scope) string { return For(cx).SymNabla() }
+func SymNabla(cx *core.Scope) string { return textFor(cx, textSymNabla) }
 
 // SymNabla is the package's SymNabla in the language of msgs.
 func (msgs Messages) SymNabla() string { return msgs.text(textSymNabla) }
 
 // SymSquareRootSign says "square root"
 // in the language the app shows under cx.
-func SymSquareRootSign(cx *core.Scope) string { return For(cx).SymSquareRootSign() }
+func SymSquareRootSign(cx *core.Scope) string { return textFor(cx, textSymSquareRootSign) }
 
 // SymSquareRootSign is the package's SymSquareRootSign in the language of msgs.
 func (msgs Messages) SymSquareRootSign() string { return msgs.text(textSymSquareRootSign) }
 
 // SymForAll says "for all"
 // in the language the app shows under cx.
-func SymForAll(cx *core.Scope) string { return For(cx).SymForAll() }
+func SymForAll(cx *core.Scope) string { return textFor(cx, textSymForAll) }
 
 // SymForAll is the package's SymForAll in the language of msgs.
 func (msgs Messages) SymForAll() string { return msgs.text(textSymForAll) }
 
 // SymExists says "there exists"
 // in the language the app shows under cx.
-func SymExists(cx *core.Scope) string { return For(cx).SymExists() }
+func SymExists(cx *core.Scope) string { return textFor(cx, textSymExists) }
 
 // SymExists is the package's SymExists in the language of msgs.
 func (msgs Messages) SymExists() string { return msgs.text(textSymExists) }
 
 // SymNotExists says "there does not exist"
 // in the language the app shows under cx.
-func SymNotExists(cx *core.Scope) string { return For(cx).SymNotExists() }
+func SymNotExists(cx *core.Scope) string { return textFor(cx, textSymNotExists) }
 
 // SymNotExists is the package's SymNotExists in the language of msgs.
 func (msgs Messages) SymNotExists() string { return msgs.text(textSymNotExists) }
 
 // SymElementOf says "element of"
 // in the language the app shows under cx.
-func SymElementOf(cx *core.Scope) string { return For(cx).SymElementOf() }
+func SymElementOf(cx *core.Scope) string { return textFor(cx, textSymElementOf) }
 
 // SymElementOf is the package's SymElementOf in the language of msgs.
 func (msgs Messages) SymElementOf() string { return msgs.text(textSymElementOf) }
 
 // SymNotElementOf says "not an element of"
 // in the language the app shows under cx.
-func SymNotElementOf(cx *core.Scope) string { return For(cx).SymNotElementOf() }
+func SymNotElementOf(cx *core.Scope) string { return textFor(cx, textSymNotElementOf) }
 
 // SymNotElementOf is the package's SymNotElementOf in the language of msgs.
 func (msgs Messages) SymNotElementOf() string { return msgs.text(textSymNotElementOf) }
 
 // SymContains says "contains"
 // in the language the app shows under cx.
-func SymContains(cx *core.Scope) string { return For(cx).SymContains() }
+func SymContains(cx *core.Scope) string { return textFor(cx, textSymContains) }
 
 // SymContains is the package's SymContains in the language of msgs.
 func (msgs Messages) SymContains() string { return msgs.text(textSymContains) }
 
 // SymNotContains says "does not contain"
 // in the language the app shows under cx.
-func SymNotContains(cx *core.Scope) string { return For(cx).SymNotContains() }
+func SymNotContains(cx *core.Scope) string { return textFor(cx, textSymNotContains) }
 
 // SymNotContains is the package's SymNotContains in the language of msgs.
 func (msgs Messages) SymNotContains() string { return msgs.text(textSymNotContains) }
 
 // SymIntersection says "intersection"
 // in the language the app shows under cx.
-func SymIntersection(cx *core.Scope) string { return For(cx).SymIntersection() }
+func SymIntersection(cx *core.Scope) string { return textFor(cx, textSymIntersection) }
 
 // SymIntersection is the package's SymIntersection in the language of msgs.
 func (msgs Messages) SymIntersection() string { return msgs.text(textSymIntersection) }
 
 // SymUnion says "union"
 // in the language the app shows under cx.
-func SymUnion(cx *core.Scope) string { return For(cx).SymUnion() }
+func SymUnion(cx *core.Scope) string { return textFor(cx, textSymUnion) }
 
 // SymUnion is the package's SymUnion in the language of msgs.
 func (msgs Messages) SymUnion() string { return msgs.text(textSymUnion) }
 
 // SymAnd says "and"
 // in the language the app shows under cx.
-func SymAnd(cx *core.Scope) string { return For(cx).SymAnd() }
+func SymAnd(cx *core.Scope) string { return textFor(cx, textSymAnd) }
 
 // SymAnd is the package's SymAnd in the language of msgs.
 func (msgs Messages) SymAnd() string { return msgs.text(textSymAnd) }
 
 // SymOr says "or"
 // in the language the app shows under cx.
-func SymOr(cx *core.Scope) string { return For(cx).SymOr() }
+func SymOr(cx *core.Scope) string { return textFor(cx, textSymOr) }
 
 // SymOr is the package's SymOr in the language of msgs.
 func (msgs Messages) SymOr() string { return msgs.text(textSymOr) }
 
 // SymNot says "not"
 // in the language the app shows under cx.
-func SymNot(cx *core.Scope) string { return For(cx).SymNot() }
+func SymNot(cx *core.Scope) string { return textFor(cx, textSymNot) }
 
 // SymNot is the package's SymNot in the language of msgs.
 func (msgs Messages) SymNot() string { return msgs.text(textSymNot) }
 
 // SymRightArrow says "right arrow"
 // in the language the app shows under cx.
-func SymRightArrow(cx *core.Scope) string { return For(cx).SymRightArrow() }
+func SymRightArrow(cx *core.Scope) string { return textFor(cx, textSymRightArrow) }
 
 // SymRightArrow is the package's SymRightArrow in the language of msgs.
 func (msgs Messages) SymRightArrow() string { return msgs.text(textSymRightArrow) }
 
 // SymLeftArrow says "left arrow"
 // in the language the app shows under cx.
-func SymLeftArrow(cx *core.Scope) string { return For(cx).SymLeftArrow() }
+func SymLeftArrow(cx *core.Scope) string { return textFor(cx, textSymLeftArrow) }
 
 // SymLeftArrow is the package's SymLeftArrow in the language of msgs.
 func (msgs Messages) SymLeftArrow() string { return msgs.text(textSymLeftArrow) }
 
 // SymLeftRightArrow says "left right arrow"
 // in the language the app shows under cx.
-func SymLeftRightArrow(cx *core.Scope) string { return For(cx).SymLeftRightArrow() }
+func SymLeftRightArrow(cx *core.Scope) string { return textFor(cx, textSymLeftRightArrow) }
 
 // SymLeftRightArrow is the package's SymLeftRightArrow in the language of msgs.
 func (msgs Messages) SymLeftRightArrow() string { return msgs.text(textSymLeftRightArrow) }
 
 // SymImplies says "implies"
 // in the language the app shows under cx.
-func SymImplies(cx *core.Scope) string { return For(cx).SymImplies() }
+func SymImplies(cx *core.Scope) string { return textFor(cx, textSymImplies) }
 
 // SymImplies is the package's SymImplies in the language of msgs.
 func (msgs Messages) SymImplies() string { return msgs.text(textSymImplies) }
 
 // SymImpliedBy says "implied by"
 // in the language the app shows under cx.
-func SymImpliedBy(cx *core.Scope) string { return For(cx).SymImpliedBy() }
+func SymImpliedBy(cx *core.Scope) string { return textFor(cx, textSymImpliedBy) }
 
 // SymImpliedBy is the package's SymImpliedBy in the language of msgs.
 func (msgs Messages) SymImpliedBy() string { return msgs.text(textSymImpliedBy) }
 
 // SymIfAndOnlyIf says "if and only if"
 // in the language the app shows under cx.
-func SymIfAndOnlyIf(cx *core.Scope) string { return For(cx).SymIfAndOnlyIf() }
+func SymIfAndOnlyIf(cx *core.Scope) string { return textFor(cx, textSymIfAndOnlyIf) }
 
 // SymIfAndOnlyIf is the package's SymIfAndOnlyIf in the language of msgs.
 func (msgs Messages) SymIfAndOnlyIf() string { return msgs.text(textSymIfAndOnlyIf) }
 
 // SymMapsTo says "maps to"
 // in the language the app shows under cx.
-func SymMapsTo(cx *core.Scope) string { return For(cx).SymMapsTo() }
+func SymMapsTo(cx *core.Scope) string { return textFor(cx, textSymMapsTo) }
 
 // SymMapsTo is the package's SymMapsTo in the language of msgs.
 func (msgs Messages) SymMapsTo() string { return msgs.text(textSymMapsTo) }
 
 // SymUpArrow says "up arrow"
 // in the language the app shows under cx.
-func SymUpArrow(cx *core.Scope) string { return For(cx).SymUpArrow() }
+func SymUpArrow(cx *core.Scope) string { return textFor(cx, textSymUpArrow) }
 
 // SymUpArrow is the package's SymUpArrow in the language of msgs.
 func (msgs Messages) SymUpArrow() string { return msgs.text(textSymUpArrow) }
 
 // SymDownArrow says "down arrow"
 // in the language the app shows under cx.
-func SymDownArrow(cx *core.Scope) string { return For(cx).SymDownArrow() }
+func SymDownArrow(cx *core.Scope) string { return textFor(cx, textSymDownArrow) }
 
 // SymDownArrow is the package's SymDownArrow in the language of msgs.
 func (msgs Messages) SymDownArrow() string { return msgs.text(textSymDownArrow) }
 
 // SymSubset says "subset of"
 // in the language the app shows under cx.
-func SymSubset(cx *core.Scope) string { return For(cx).SymSubset() }
+func SymSubset(cx *core.Scope) string { return textFor(cx, textSymSubset) }
 
 // SymSubset is the package's SymSubset in the language of msgs.
 func (msgs Messages) SymSubset() string { return msgs.text(textSymSubset) }
 
 // SymSubsetOrEqual says "subset of or equal to"
 // in the language the app shows under cx.
-func SymSubsetOrEqual(cx *core.Scope) string { return For(cx).SymSubsetOrEqual() }
+func SymSubsetOrEqual(cx *core.Scope) string { return textFor(cx, textSymSubsetOrEqual) }
 
 // SymSubsetOrEqual is the package's SymSubsetOrEqual in the language of msgs.
 func (msgs Messages) SymSubsetOrEqual() string { return msgs.text(textSymSubsetOrEqual) }
 
 // SymSuperset says "superset of"
 // in the language the app shows under cx.
-func SymSuperset(cx *core.Scope) string { return For(cx).SymSuperset() }
+func SymSuperset(cx *core.Scope) string { return textFor(cx, textSymSuperset) }
 
 // SymSuperset is the package's SymSuperset in the language of msgs.
 func (msgs Messages) SymSuperset() string { return msgs.text(textSymSuperset) }
 
 // SymSupersetOrEqual says "superset of or equal to"
 // in the language the app shows under cx.
-func SymSupersetOrEqual(cx *core.Scope) string { return For(cx).SymSupersetOrEqual() }
+func SymSupersetOrEqual(cx *core.Scope) string { return textFor(cx, textSymSupersetOrEqual) }
 
 // SymSupersetOrEqual is the package's SymSupersetOrEqual in the language of msgs.
 func (msgs Messages) SymSupersetOrEqual() string { return msgs.text(textSymSupersetOrEqual) }
 
 // SymNotSubset says "not a subset of"
 // in the language the app shows under cx.
-func SymNotSubset(cx *core.Scope) string { return For(cx).SymNotSubset() }
+func SymNotSubset(cx *core.Scope) string { return textFor(cx, textSymNotSubset) }
 
 // SymNotSubset is the package's SymNotSubset in the language of msgs.
 func (msgs Messages) SymNotSubset() string { return msgs.text(textSymNotSubset) }
 
 // SymNotSubsetOrEqual says "not a subset of or equal to"
 // in the language the app shows under cx.
-func SymNotSubsetOrEqual(cx *core.Scope) string { return For(cx).SymNotSubsetOrEqual() }
+func SymNotSubsetOrEqual(cx *core.Scope) string { return textFor(cx, textSymNotSubsetOrEqual) }
 
 // SymNotSubsetOrEqual is the package's SymNotSubsetOrEqual in the language of msgs.
 func (msgs Messages) SymNotSubsetOrEqual() string { return msgs.text(textSymNotSubsetOrEqual) }
 
 // SymPerpendicular says "perpendicular to"
 // in the language the app shows under cx.
-func SymPerpendicular(cx *core.Scope) string { return For(cx).SymPerpendicular() }
+func SymPerpendicular(cx *core.Scope) string { return textFor(cx, textSymPerpendicular) }
 
 // SymPerpendicular is the package's SymPerpendicular in the language of msgs.
 func (msgs Messages) SymPerpendicular() string { return msgs.text(textSymPerpendicular) }
 
 // SymParallel says "parallel to"
 // in the language the app shows under cx.
-func SymParallel(cx *core.Scope) string { return For(cx).SymParallel() }
+func SymParallel(cx *core.Scope) string { return textFor(cx, textSymParallel) }
 
 // SymParallel is the package's SymParallel in the language of msgs.
 func (msgs Messages) SymParallel() string { return msgs.text(textSymParallel) }
 
 // SymAngle says "angle"
 // in the language the app shows under cx.
-func SymAngle(cx *core.Scope) string { return For(cx).SymAngle() }
+func SymAngle(cx *core.Scope) string { return textFor(cx, textSymAngle) }
 
 // SymAngle is the package's SymAngle in the language of msgs.
 func (msgs Messages) SymAngle() string { return msgs.text(textSymAngle) }
 
 // SymComposed says "composed with"
 // in the language the app shows under cx.
-func SymComposed(cx *core.Scope) string { return For(cx).SymComposed() }
+func SymComposed(cx *core.Scope) string { return textFor(cx, textSymComposed) }
 
 // SymComposed is the package's SymComposed in the language of msgs.
 func (msgs Messages) SymComposed() string { return msgs.text(textSymComposed) }
 
 // SymPrime says "prime"
 // in the language the app shows under cx.
-func SymPrime(cx *core.Scope) string { return For(cx).SymPrime() }
+func SymPrime(cx *core.Scope) string { return textFor(cx, textSymPrime) }
 
 // SymPrime is the package's SymPrime in the language of msgs.
 func (msgs Messages) SymPrime() string { return msgs.text(textSymPrime) }
 
 // SymDoublePrime says "double prime"
 // in the language the app shows under cx.
-func SymDoublePrime(cx *core.Scope) string { return For(cx).SymDoublePrime() }
+func SymDoublePrime(cx *core.Scope) string { return textFor(cx, textSymDoublePrime) }
 
 // SymDoublePrime is the package's SymDoublePrime in the language of msgs.
 func (msgs Messages) SymDoublePrime() string { return msgs.text(textSymDoublePrime) }
 
 // SymTriplePrime says "triple prime"
 // in the language the app shows under cx.
-func SymTriplePrime(cx *core.Scope) string { return For(cx).SymTriplePrime() }
+func SymTriplePrime(cx *core.Scope) string { return textFor(cx, textSymTriplePrime) }
 
 // SymTriplePrime is the package's SymTriplePrime in the language of msgs.
 func (msgs Messages) SymTriplePrime() string { return msgs.text(textSymTriplePrime) }
 
 // SymLeftParenthesis says "left parenthesis"
 // in the language the app shows under cx.
-func SymLeftParenthesis(cx *core.Scope) string { return For(cx).SymLeftParenthesis() }
+func SymLeftParenthesis(cx *core.Scope) string { return textFor(cx, textSymLeftParenthesis) }
 
 // SymLeftParenthesis is the package's SymLeftParenthesis in the language of msgs.
 func (msgs Messages) SymLeftParenthesis() string { return msgs.text(textSymLeftParenthesis) }
 
 // SymRightParenthesis says "right parenthesis"
 // in the language the app shows under cx.
-func SymRightParenthesis(cx *core.Scope) string { return For(cx).SymRightParenthesis() }
+func SymRightParenthesis(cx *core.Scope) string { return textFor(cx, textSymRightParenthesis) }
 
 // SymRightParenthesis is the package's SymRightParenthesis in the language of msgs.
 func (msgs Messages) SymRightParenthesis() string { return msgs.text(textSymRightParenthesis) }
 
 // SymLeftBracket says "left bracket"
 // in the language the app shows under cx.
-func SymLeftBracket(cx *core.Scope) string { return For(cx).SymLeftBracket() }
+func SymLeftBracket(cx *core.Scope) string { return textFor(cx, textSymLeftBracket) }
 
 // SymLeftBracket is the package's SymLeftBracket in the language of msgs.
 func (msgs Messages) SymLeftBracket() string { return msgs.text(textSymLeftBracket) }
 
 // SymRightBracket says "right bracket"
 // in the language the app shows under cx.
-func SymRightBracket(cx *core.Scope) string { return For(cx).SymRightBracket() }
+func SymRightBracket(cx *core.Scope) string { return textFor(cx, textSymRightBracket) }
 
 // SymRightBracket is the package's SymRightBracket in the language of msgs.
 func (msgs Messages) SymRightBracket() string { return msgs.text(textSymRightBracket) }
 
 // SymLeftBrace says "left brace"
 // in the language the app shows under cx.
-func SymLeftBrace(cx *core.Scope) string { return For(cx).SymLeftBrace() }
+func SymLeftBrace(cx *core.Scope) string { return textFor(cx, textSymLeftBrace) }
 
 // SymLeftBrace is the package's SymLeftBrace in the language of msgs.
 func (msgs Messages) SymLeftBrace() string { return msgs.text(textSymLeftBrace) }
 
 // SymRightBrace says "right brace"
 // in the language the app shows under cx.
-func SymRightBrace(cx *core.Scope) string { return For(cx).SymRightBrace() }
+func SymRightBrace(cx *core.Scope) string { return textFor(cx, textSymRightBrace) }
 
 // SymRightBrace is the package's SymRightBrace in the language of msgs.
 func (msgs Messages) SymRightBrace() string { return msgs.text(textSymRightBrace) }
 
 // SymVerticalBar says "vertical bar"
 // in the language the app shows under cx.
-func SymVerticalBar(cx *core.Scope) string { return For(cx).SymVerticalBar() }
+func SymVerticalBar(cx *core.Scope) string { return textFor(cx, textSymVerticalBar) }
 
 // SymVerticalBar is the package's SymVerticalBar in the language of msgs.
 func (msgs Messages) SymVerticalBar() string { return msgs.text(textSymVerticalBar) }
 
 // SymDoubleVerticalBar says "double vertical bar"
 // in the language the app shows under cx.
-func SymDoubleVerticalBar(cx *core.Scope) string { return For(cx).SymDoubleVerticalBar() }
+func SymDoubleVerticalBar(cx *core.Scope) string { return textFor(cx, textSymDoubleVerticalBar) }
 
 // SymDoubleVerticalBar is the package's SymDoubleVerticalBar in the language of msgs.
 func (msgs Messages) SymDoubleVerticalBar() string { return msgs.text(textSymDoubleVerticalBar) }
 
 // SymLeftAngle says "left angle bracket"
 // in the language the app shows under cx.
-func SymLeftAngle(cx *core.Scope) string { return For(cx).SymLeftAngle() }
+func SymLeftAngle(cx *core.Scope) string { return textFor(cx, textSymLeftAngle) }
 
 // SymLeftAngle is the package's SymLeftAngle in the language of msgs.
 func (msgs Messages) SymLeftAngle() string { return msgs.text(textSymLeftAngle) }
 
 // SymRightAngle says "right angle bracket"
 // in the language the app shows under cx.
-func SymRightAngle(cx *core.Scope) string { return For(cx).SymRightAngle() }
+func SymRightAngle(cx *core.Scope) string { return textFor(cx, textSymRightAngle) }
 
 // SymRightAngle is the package's SymRightAngle in the language of msgs.
 func (msgs Messages) SymRightAngle() string { return msgs.text(textSymRightAngle) }
 
 // SymLeftCeiling says "left ceiling"
 // in the language the app shows under cx.
-func SymLeftCeiling(cx *core.Scope) string { return For(cx).SymLeftCeiling() }
+func SymLeftCeiling(cx *core.Scope) string { return textFor(cx, textSymLeftCeiling) }
 
 // SymLeftCeiling is the package's SymLeftCeiling in the language of msgs.
 func (msgs Messages) SymLeftCeiling() string { return msgs.text(textSymLeftCeiling) }
 
 // SymRightCeiling says "right ceiling"
 // in the language the app shows under cx.
-func SymRightCeiling(cx *core.Scope) string { return For(cx).SymRightCeiling() }
+func SymRightCeiling(cx *core.Scope) string { return textFor(cx, textSymRightCeiling) }
 
 // SymRightCeiling is the package's SymRightCeiling in the language of msgs.
 func (msgs Messages) SymRightCeiling() string { return msgs.text(textSymRightCeiling) }
 
 // SymLeftFloor says "left floor"
 // in the language the app shows under cx.
-func SymLeftFloor(cx *core.Scope) string { return For(cx).SymLeftFloor() }
+func SymLeftFloor(cx *core.Scope) string { return textFor(cx, textSymLeftFloor) }
 
 // SymLeftFloor is the package's SymLeftFloor in the language of msgs.
 func (msgs Messages) SymLeftFloor() string { return msgs.text(textSymLeftFloor) }
 
 // SymRightFloor says "right floor"
 // in the language the app shows under cx.
-func SymRightFloor(cx *core.Scope) string { return For(cx).SymRightFloor() }
+func SymRightFloor(cx *core.Scope) string { return textFor(cx, textSymRightFloor) }
 
 // SymRightFloor is the package's SymRightFloor in the language of msgs.
 func (msgs Messages) SymRightFloor() string { return msgs.text(textSymRightFloor) }
 
 // SymComma says "comma"
 // in the language the app shows under cx.
-func SymComma(cx *core.Scope) string { return For(cx).SymComma() }
+func SymComma(cx *core.Scope) string { return textFor(cx, textSymComma) }
 
 // SymComma is the package's SymComma in the language of msgs.
 func (msgs Messages) SymComma() string { return msgs.text(textSymComma) }
 
 // SymPoint says "point"
 // in the language the app shows under cx.
-func SymPoint(cx *core.Scope) string { return For(cx).SymPoint() }
+func SymPoint(cx *core.Scope) string { return textFor(cx, textSymPoint) }
 
 // SymPoint is the package's SymPoint in the language of msgs.
 func (msgs Messages) SymPoint() string { return msgs.text(textSymPoint) }
 
 // SymColon says "colon"
 // in the language the app shows under cx.
-func SymColon(cx *core.Scope) string { return For(cx).SymColon() }
+func SymColon(cx *core.Scope) string { return textFor(cx, textSymColon) }
 
 // SymColon is the package's SymColon in the language of msgs.
 func (msgs Messages) SymColon() string { return msgs.text(textSymColon) }
 
 // SymSemicolon says "semicolon"
 // in the language the app shows under cx.
-func SymSemicolon(cx *core.Scope) string { return For(cx).SymSemicolon() }
+func SymSemicolon(cx *core.Scope) string { return textFor(cx, textSymSemicolon) }
 
 // SymSemicolon is the package's SymSemicolon in the language of msgs.
 func (msgs Messages) SymSemicolon() string { return msgs.text(textSymSemicolon) }
 
 // SymFactorial says "factorial"
 // in the language the app shows under cx.
-func SymFactorial(cx *core.Scope) string { return For(cx).SymFactorial() }
+func SymFactorial(cx *core.Scope) string { return textFor(cx, textSymFactorial) }
 
 // SymFactorial is the package's SymFactorial in the language of msgs.
 func (msgs Messages) SymFactorial() string { return msgs.text(textSymFactorial) }
 
 // SymQuestionMark says "question mark"
 // in the language the app shows under cx.
-func SymQuestionMark(cx *core.Scope) string { return For(cx).SymQuestionMark() }
+func SymQuestionMark(cx *core.Scope) string { return textFor(cx, textSymQuestionMark) }
 
 // SymQuestionMark is the package's SymQuestionMark in the language of msgs.
 func (msgs Messages) SymQuestionMark() string { return msgs.text(textSymQuestionMark) }
 
 // SymPercent says "percent"
 // in the language the app shows under cx.
-func SymPercent(cx *core.Scope) string { return For(cx).SymPercent() }
+func SymPercent(cx *core.Scope) string { return textFor(cx, textSymPercent) }
 
 // SymPercent is the package's SymPercent in the language of msgs.
 func (msgs Messages) SymPercent() string { return msgs.text(textSymPercent) }
 
 // SymEllipsis says "ellipsis"
 // in the language the app shows under cx.
-func SymEllipsis(cx *core.Scope) string { return For(cx).SymEllipsis() }
+func SymEllipsis(cx *core.Scope) string { return textFor(cx, textSymEllipsis) }
 
 // SymEllipsis is the package's SymEllipsis in the language of msgs.
 func (msgs Messages) SymEllipsis() string { return msgs.text(textSymEllipsis) }
 
 // SymEmptySet says "empty set"
 // in the language the app shows under cx.
-func SymEmptySet(cx *core.Scope) string { return For(cx).SymEmptySet() }
+func SymEmptySet(cx *core.Scope) string { return textFor(cx, textSymEmptySet) }
 
 // SymEmptySet is the package's SymEmptySet in the language of msgs.
 func (msgs Messages) SymEmptySet() string { return msgs.text(textSymEmptySet) }
 
 // OpSin says "sine"
 // in the language the app shows under cx.
-func OpSin(cx *core.Scope) string { return For(cx).OpSin() }
+func OpSin(cx *core.Scope) string { return textFor(cx, textOpSin) }
 
 // OpSin is the package's OpSin in the language of msgs.
 func (msgs Messages) OpSin() string { return msgs.text(textOpSin) }
 
 // OpCos says "cosine"
 // in the language the app shows under cx.
-func OpCos(cx *core.Scope) string { return For(cx).OpCos() }
+func OpCos(cx *core.Scope) string { return textFor(cx, textOpCos) }
 
 // OpCos is the package's OpCos in the language of msgs.
 func (msgs Messages) OpCos() string { return msgs.text(textOpCos) }
 
 // OpTan says "tangent"
 // in the language the app shows under cx.
-func OpTan(cx *core.Scope) string { return For(cx).OpTan() }
+func OpTan(cx *core.Scope) string { return textFor(cx, textOpTan) }
 
 // OpTan is the package's OpTan in the language of msgs.
 func (msgs Messages) OpTan() string { return msgs.text(textOpTan) }
 
 // OpCot says "cotangent"
 // in the language the app shows under cx.
-func OpCot(cx *core.Scope) string { return For(cx).OpCot() }
+func OpCot(cx *core.Scope) string { return textFor(cx, textOpCot) }
 
 // OpCot is the package's OpCot in the language of msgs.
 func (msgs Messages) OpCot() string { return msgs.text(textOpCot) }
 
 // OpSec says "secant"
 // in the language the app shows under cx.
-func OpSec(cx *core.Scope) string { return For(cx).OpSec() }
+func OpSec(cx *core.Scope) string { return textFor(cx, textOpSec) }
 
 // OpSec is the package's OpSec in the language of msgs.
 func (msgs Messages) OpSec() string { return msgs.text(textOpSec) }
 
 // OpCsc says "cosecant"
 // in the language the app shows under cx.
-func OpCsc(cx *core.Scope) string { return For(cx).OpCsc() }
+func OpCsc(cx *core.Scope) string { return textFor(cx, textOpCsc) }
 
 // OpCsc is the package's OpCsc in the language of msgs.
 func (msgs Messages) OpCsc() string { return msgs.text(textOpCsc) }
 
 // OpSinh says "hyperbolic sine"
 // in the language the app shows under cx.
-func OpSinh(cx *core.Scope) string { return For(cx).OpSinh() }
+func OpSinh(cx *core.Scope) string { return textFor(cx, textOpSinh) }
 
 // OpSinh is the package's OpSinh in the language of msgs.
 func (msgs Messages) OpSinh() string { return msgs.text(textOpSinh) }
 
 // OpCosh says "hyperbolic cosine"
 // in the language the app shows under cx.
-func OpCosh(cx *core.Scope) string { return For(cx).OpCosh() }
+func OpCosh(cx *core.Scope) string { return textFor(cx, textOpCosh) }
 
 // OpCosh is the package's OpCosh in the language of msgs.
 func (msgs Messages) OpCosh() string { return msgs.text(textOpCosh) }
 
 // OpTanh says "hyperbolic tangent"
 // in the language the app shows under cx.
-func OpTanh(cx *core.Scope) string { return For(cx).OpTanh() }
+func OpTanh(cx *core.Scope) string { return textFor(cx, textOpTanh) }
 
 // OpTanh is the package's OpTanh in the language of msgs.
 func (msgs Messages) OpTanh() string { return msgs.text(textOpTanh) }
 
 // OpLog says "logarithm"
 // in the language the app shows under cx.
-func OpLog(cx *core.Scope) string { return For(cx).OpLog() }
+func OpLog(cx *core.Scope) string { return textFor(cx, textOpLog) }
 
 // OpLog is the package's OpLog in the language of msgs.
 func (msgs Messages) OpLog() string { return msgs.text(textOpLog) }
 
 // OpLn says "natural logarithm"
 // in the language the app shows under cx.
-func OpLn(cx *core.Scope) string { return For(cx).OpLn() }
+func OpLn(cx *core.Scope) string { return textFor(cx, textOpLn) }
 
 // OpLn is the package's OpLn in the language of msgs.
 func (msgs Messages) OpLn() string { return msgs.text(textOpLn) }
 
 // OpExp says "exponential"
 // in the language the app shows under cx.
-func OpExp(cx *core.Scope) string { return For(cx).OpExp() }
+func OpExp(cx *core.Scope) string { return textFor(cx, textOpExp) }
 
 // OpExp is the package's OpExp in the language of msgs.
 func (msgs Messages) OpExp() string { return msgs.text(textOpExp) }
 
 // OpLim says "limit"
 // in the language the app shows under cx.
-func OpLim(cx *core.Scope) string { return For(cx).OpLim() }
+func OpLim(cx *core.Scope) string { return textFor(cx, textOpLim) }
 
 // OpLim is the package's OpLim in the language of msgs.
 func (msgs Messages) OpLim() string { return msgs.text(textOpLim) }
 
 // OpMax says "maximum"
 // in the language the app shows under cx.
-func OpMax(cx *core.Scope) string { return For(cx).OpMax() }
+func OpMax(cx *core.Scope) string { return textFor(cx, textOpMax) }
 
 // OpMax is the package's OpMax in the language of msgs.
 func (msgs Messages) OpMax() string { return msgs.text(textOpMax) }
 
 // OpMin says "minimum"
 // in the language the app shows under cx.
-func OpMin(cx *core.Scope) string { return For(cx).OpMin() }
+func OpMin(cx *core.Scope) string { return textFor(cx, textOpMin) }
 
 // OpMin is the package's OpMin in the language of msgs.
 func (msgs Messages) OpMin() string { return msgs.text(textOpMin) }
 
 // OpSup says "supremum"
 // in the language the app shows under cx.
-func OpSup(cx *core.Scope) string { return For(cx).OpSup() }
+func OpSup(cx *core.Scope) string { return textFor(cx, textOpSup) }
 
 // OpSup is the package's OpSup in the language of msgs.
 func (msgs Messages) OpSup() string { return msgs.text(textOpSup) }
 
 // OpInf says "infimum"
 // in the language the app shows under cx.
-func OpInf(cx *core.Scope) string { return For(cx).OpInf() }
+func OpInf(cx *core.Scope) string { return textFor(cx, textOpInf) }
 
 // OpInf is the package's OpInf in the language of msgs.
 func (msgs Messages) OpInf() string { return msgs.text(textOpInf) }
 
 // OpArg says "argument"
 // in the language the app shows under cx.
-func OpArg(cx *core.Scope) string { return For(cx).OpArg() }
+func OpArg(cx *core.Scope) string { return textFor(cx, textOpArg) }
 
 // OpArg is the package's OpArg in the language of msgs.
 func (msgs Messages) OpArg() string { return msgs.text(textOpArg) }
 
 // OpDet says "determinant"
 // in the language the app shows under cx.
-func OpDet(cx *core.Scope) string { return For(cx).OpDet() }
+func OpDet(cx *core.Scope) string { return textFor(cx, textOpDet) }
 
 // OpDet is the package's OpDet in the language of msgs.
 func (msgs Messages) OpDet() string { return msgs.text(textOpDet) }
 
 // OpGcd says "greatest common divisor"
 // in the language the app shows under cx.
-func OpGcd(cx *core.Scope) string { return For(cx).OpGcd() }
+func OpGcd(cx *core.Scope) string { return textFor(cx, textOpGcd) }
 
 // OpGcd is the package's OpGcd in the language of msgs.
 func (msgs Messages) OpGcd() string { return msgs.text(textOpGcd) }
 
 // OpLcm says "least common multiple"
 // in the language the app shows under cx.
-func OpLcm(cx *core.Scope) string { return For(cx).OpLcm() }
+func OpLcm(cx *core.Scope) string { return textFor(cx, textOpLcm) }
 
 // OpLcm is the package's OpLcm in the language of msgs.
 func (msgs Messages) OpLcm() string { return msgs.text(textOpLcm) }
 
 // OpMod says "modulo"
 // in the language the app shows under cx.
-func OpMod(cx *core.Scope) string { return For(cx).OpMod() }
+func OpMod(cx *core.Scope) string { return textFor(cx, textOpMod) }
 
 // OpMod is the package's OpMod in the language of msgs.
 func (msgs Messages) OpMod() string { return msgs.text(textOpMod) }
 
 // OpKer says "kernel"
 // in the language the app shows under cx.
-func OpKer(cx *core.Scope) string { return For(cx).OpKer() }
+func OpKer(cx *core.Scope) string { return textFor(cx, textOpKer) }
 
 // OpKer is the package's OpKer in the language of msgs.
 func (msgs Messages) OpKer() string { return msgs.text(textOpKer) }
 
 // OpDim says "dimension"
 // in the language the app shows under cx.
-func OpDim(cx *core.Scope) string { return For(cx).OpDim() }
+func OpDim(cx *core.Scope) string { return textFor(cx, textOpDim) }
 
 // OpDim is the package's OpDim in the language of msgs.
 func (msgs Messages) OpDim() string { return msgs.text(textOpDim) }
 
 // OpRank says "rank"
 // in the language the app shows under cx.
-func OpRank(cx *core.Scope) string { return For(cx).OpRank() }
+func OpRank(cx *core.Scope) string { return textFor(cx, textOpRank) }
 
 // OpRank is the package's OpRank in the language of msgs.
 func (msgs Messages) OpRank() string { return msgs.text(textOpRank) }
 
 // OpArgmax says "arg max"
 // in the language the app shows under cx.
-func OpArgmax(cx *core.Scope) string { return For(cx).OpArgmax() }
+func OpArgmax(cx *core.Scope) string { return textFor(cx, textOpArgmax) }
 
 // OpArgmax is the package's OpArgmax in the language of msgs.
 func (msgs Messages) OpArgmax() string { return msgs.text(textOpArgmax) }
 
 // OpArgmin says "arg min"
 // in the language the app shows under cx.
-func OpArgmin(cx *core.Scope) string { return For(cx).OpArgmin() }
+func OpArgmin(cx *core.Scope) string { return textFor(cx, textOpArgmin) }
 
 // OpArgmin is the package's OpArgmin in the language of msgs.
 func (msgs Messages) OpArgmin() string { return msgs.text(textOpArgmin) }
 
 // OpArcsin says "arcsine"
 // in the language the app shows under cx.
-func OpArcsin(cx *core.Scope) string { return For(cx).OpArcsin() }
+func OpArcsin(cx *core.Scope) string { return textFor(cx, textOpArcsin) }
 
 // OpArcsin is the package's OpArcsin in the language of msgs.
 func (msgs Messages) OpArcsin() string { return msgs.text(textOpArcsin) }
 
 // OpArccos says "arccosine"
 // in the language the app shows under cx.
-func OpArccos(cx *core.Scope) string { return For(cx).OpArccos() }
+func OpArccos(cx *core.Scope) string { return textFor(cx, textOpArccos) }
 
 // OpArccos is the package's OpArccos in the language of msgs.
 func (msgs Messages) OpArccos() string { return msgs.text(textOpArccos) }
 
 // OpArctan says "arctangent"
 // in the language the app shows under cx.
-func OpArctan(cx *core.Scope) string { return For(cx).OpArctan() }
+func OpArctan(cx *core.Scope) string { return textFor(cx, textOpArctan) }
 
 // OpArctan is the package's OpArctan in the language of msgs.
 func (msgs Messages) OpArctan() string { return msgs.text(textOpArctan) }
 
 // OpArccot says "arccotangent"
 // in the language the app shows under cx.
-func OpArccot(cx *core.Scope) string { return For(cx).OpArccot() }
+func OpArccot(cx *core.Scope) string { return textFor(cx, textOpArccot) }
 
 // OpArccot is the package's OpArccot in the language of msgs.
 func (msgs Messages) OpArccot() string { return msgs.text(textOpArccot) }
 
 // OpCoth says "hyperbolic cotangent"
 // in the language the app shows under cx.
-func OpCoth(cx *core.Scope) string { return For(cx).OpCoth() }
+func OpCoth(cx *core.Scope) string { return textFor(cx, textOpCoth) }
 
 // OpCoth is the package's OpCoth in the language of msgs.
 func (msgs Messages) OpCoth() string { return msgs.text(textOpCoth) }
 
 // OpSech says "hyperbolic secant"
 // in the language the app shows under cx.
-func OpSech(cx *core.Scope) string { return For(cx).OpSech() }
+func OpSech(cx *core.Scope) string { return textFor(cx, textOpSech) }
 
 // OpSech is the package's OpSech in the language of msgs.
 func (msgs Messages) OpSech() string { return msgs.text(textOpSech) }
 
 // OpCsch says "hyperbolic cosecant"
 // in the language the app shows under cx.
-func OpCsch(cx *core.Scope) string { return For(cx).OpCsch() }
+func OpCsch(cx *core.Scope) string { return textFor(cx, textOpCsch) }
 
 // OpCsch is the package's OpCsch in the language of msgs.
 func (msgs Messages) OpCsch() string { return msgs.text(textOpCsch) }
 
 // OpDeg says "degree"
 // in the language the app shows under cx.
-func OpDeg(cx *core.Scope) string { return For(cx).OpDeg() }
+func OpDeg(cx *core.Scope) string { return textFor(cx, textOpDeg) }
 
 // OpDeg is the package's OpDeg in the language of msgs.
 func (msgs Messages) OpDeg() string { return msgs.text(textOpDeg) }
 
 // OpHom says "homomorphisms"
 // in the language the app shows under cx.
-func OpHom(cx *core.Scope) string { return For(cx).OpHom() }
+func OpHom(cx *core.Scope) string { return textFor(cx, textOpHom) }
 
 // OpHom is the package's OpHom in the language of msgs.
 func (msgs Messages) OpHom() string { return msgs.text(textOpHom) }
@@ -3490,35 +2864,35 @@ func (msgs Messages) OpHom() string { return msgs.text(textOpHom) }
 // in the language the app shows under cx.
 //
 // lg, the logarithm to base 10.
-func OpLg(cx *core.Scope) string { return For(cx).OpLg() }
+func OpLg(cx *core.Scope) string { return textFor(cx, textOpLg) }
 
 // OpLg is the package's OpLg in the language of msgs.
 func (msgs Messages) OpLg() string { return msgs.text(textOpLg) }
 
 // OpLiminf says "limit inferior"
 // in the language the app shows under cx.
-func OpLiminf(cx *core.Scope) string { return For(cx).OpLiminf() }
+func OpLiminf(cx *core.Scope) string { return textFor(cx, textOpLiminf) }
 
 // OpLiminf is the package's OpLiminf in the language of msgs.
 func (msgs Messages) OpLiminf() string { return msgs.text(textOpLiminf) }
 
 // OpLimsup says "limit superior"
 // in the language the app shows under cx.
-func OpLimsup(cx *core.Scope) string { return For(cx).OpLimsup() }
+func OpLimsup(cx *core.Scope) string { return textFor(cx, textOpLimsup) }
 
 // OpLimsup is the package's OpLimsup in the language of msgs.
 func (msgs Messages) OpLimsup() string { return msgs.text(textOpLimsup) }
 
 // OpPr says "probability"
 // in the language the app shows under cx.
-func OpPr(cx *core.Scope) string { return For(cx).OpPr() }
+func OpPr(cx *core.Scope) string { return textFor(cx, textOpPr) }
 
 // OpPr is the package's OpPr in the language of msgs.
 func (msgs Messages) OpPr() string { return msgs.text(textOpPr) }
 
 // OpPlim says "probability limit"
 // in the language the app shows under cx.
-func OpPlim(cx *core.Scope) string { return For(cx).OpPlim() }
+func OpPlim(cx *core.Scope) string { return textFor(cx, textOpPlim) }
 
 // OpPlim is the package's OpPlim in the language of msgs.
 func (msgs Messages) OpPlim() string { return msgs.text(textOpPlim) }
@@ -3527,7 +2901,7 @@ func (msgs Messages) OpPlim() string { return msgs.text(textOpPlim) }
 // in the language the app shows under cx.
 //
 // injlim, the inductive limit.
-func OpInjlim(cx *core.Scope) string { return For(cx).OpInjlim() }
+func OpInjlim(cx *core.Scope) string { return textFor(cx, textOpInjlim) }
 
 // OpInjlim is the package's OpInjlim in the language of msgs.
 func (msgs Messages) OpInjlim() string { return msgs.text(textOpInjlim) }
@@ -3536,21 +2910,21 @@ func (msgs Messages) OpInjlim() string { return msgs.text(textOpInjlim) }
 // in the language the app shows under cx.
 //
 // projlim, the projective limit.
-func OpProjlim(cx *core.Scope) string { return For(cx).OpProjlim() }
+func OpProjlim(cx *core.Scope) string { return textFor(cx, textOpProjlim) }
 
 // OpProjlim is the package's OpProjlim in the language of msgs.
 func (msgs Messages) OpProjlim() string { return msgs.text(textOpProjlim) }
 
 // OpSinc says "cardinal sine"
 // in the language the app shows under cx.
-func OpSinc(cx *core.Scope) string { return For(cx).OpSinc() }
+func OpSinc(cx *core.Scope) string { return textFor(cx, textOpSinc) }
 
 // OpSinc is the package's OpSinc in the language of msgs.
 func (msgs Messages) OpSinc() string { return msgs.text(textOpSinc) }
 
 // OpId says "identity"
 // in the language the app shows under cx.
-func OpId(cx *core.Scope) string { return For(cx).OpId() }
+func OpId(cx *core.Scope) string { return textFor(cx, textOpId) }
 
 // OpId is the package's OpId in the language of msgs.
 func (msgs Messages) OpId() string { return msgs.text(textOpId) }
@@ -3559,14 +2933,14 @@ func (msgs Messages) OpId() string { return msgs.text(textOpId) }
 // in the language the app shows under cx.
 //
 // im, the image of a map.
-func OpIm(cx *core.Scope) string { return For(cx).OpIm() }
+func OpIm(cx *core.Scope) string { return textFor(cx, textOpIm) }
 
 // OpIm is the package's OpIm in the language of msgs.
 func (msgs Messages) OpIm() string { return msgs.text(textOpIm) }
 
 // OpTr says "trace"
 // in the language the app shows under cx.
-func OpTr(cx *core.Scope) string { return For(cx).OpTr() }
+func OpTr(cx *core.Scope) string { return textFor(cx, textOpTr) }
 
 // OpTr is the package's OpTr in the language of msgs.
 func (msgs Messages) OpTr() string { return msgs.text(textOpTr) }

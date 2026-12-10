@@ -75,7 +75,8 @@ func TestViewLaysOutAndPaints(t *testing.T) {
 func TestDiagramLinksOpenAndTooltipsFollowItems(t *testing.T) {
 	source := "flowchart LR\n  A[Open] --> B[Plain]\n  click A \"https://example.com/help\" \"Open help\""
 	app := nsgotest.Start(t, func(cx *core.Scope) core.Node {
-		return View{TestID: "d", Source: source}
+		// Room above keeps the tooltip inside the window: desktops show it past the edge, where selectors do not match it.
+		return core.View{Style: core.Style{Padding: core.Edges{Top: 40}}, Children: []core.Node{View{TestID: "d", Source: source}}}
 	}, nsgotest.Environment(core.Environment{Idiom: core.IdiomDesktop, OS: core.OSMacOS}), nsgotest.Size(800, 600))
 	d := app.Find("id:d")
 	h := core.Points(d.Frame.Size.Height / 2)

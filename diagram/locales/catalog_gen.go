@@ -28,6 +28,8 @@ func In(locale string) Messages { return Messages{lang: Catalog.Match(locale)} }
 // For returns the messages in the language the app shows under cx
 // (i18n.Language), their times as the user reads them; a binding that
 // says them follows both as they change.
+//
+//go:noinline
 func For(cx *core.Scope) Messages {
 	msgs := In(i18n.Language(cx))
 	msgs.hc = cx.Env().LocaleSettings().HourCycle
@@ -35,8 +37,8 @@ func For(cx *core.Scope) Messages {
 }
 
 // Parameters names the parameters of each message that has some, by
-// its method, for the TSX declarations of the messages
-// (tsx.RegisterMessages).
+// its method, for code that calls the messages by name, such as a
+// binding that declares them to another language.
 var Parameters = map[string][]string{
 	"Described": {"title", "description"},
 }
@@ -65,15 +67,13 @@ var keyOfText = [numTexts]string{
 }
 
 // textsEn are the messages without arguments in en.
-var textsEn = i18n.NewTexts(""+
-	"Diagram",
+var textsEn = i18n.NewTexts("Diagram",
 	[]uint16{
 		7,
 	})
 
 // textsZhHans are the messages without arguments in zh-Hans.
-var textsZhHans = i18n.NewTexts(""+
-	"图表",
+var textsZhHans = i18n.NewTexts("图表",
 	[]uint16{
 		6,
 	})
@@ -96,6 +96,8 @@ var suppliedTexts = map[string]*[numTexts]string{}
 
 // text says the message without arguments at i in the language of msgs,
 // else of the languages it falls back to, else of the source.
+//
+//go:noinline
 func (msgs Messages) text(i int) string {
 	if i18n.IsPseudo(msgs.lang) {
 		return i18n.Pseudo(msgs.lang, textsEn.At(i))
@@ -113,6 +115,14 @@ func (msgs Messages) text(i int) string {
 			}
 		}
 	}
+}
+
+// textFor says the message without arguments at i in the language the app
+// shows under cx.
+//
+//go:noinline
+func textFor(cx *core.Scope, i int) string {
+	return In(i18n.Language(cx)).text(i)
 }
 
 // Supply adds the messages t has in lang to the catalog, over its own.
@@ -152,7 +162,7 @@ func (msgs Messages) arg(s string) string {
 // in the language the app shows under cx.
 //
 // What assistive technology calls a diagram whose text gives it no title (accTitle) or description (accDescr).
-func Diagram(cx *core.Scope) string { return For(cx).Diagram() }
+func Diagram(cx *core.Scope) string { return textFor(cx, textDiagram) }
 
 // Diagram is the package's Diagram in the language of msgs.
 func (msgs Messages) Diagram() string { return msgs.text(textDiagram) }

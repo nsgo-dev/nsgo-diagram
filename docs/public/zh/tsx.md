@@ -5,7 +5,7 @@ group: 指南
 order: 24
 ---
 
-在 Go 宿主中以副作用方式导入 `tsx` 包，与 NSGo 的 `tsx/textview` 或 `tsx/ui` 并列：
+在 Go 宿主中以副作用方式导入 `tsx` 包，与 [NSGo TSX](https://github.com/nsgo-dev/nsgo-tsx) 的 `pkg/textview` 或 `pkg/ui` 并列：
 
 ```go
 import _ "github.com/nsgo-dev/nsgo-rich/tsx"
