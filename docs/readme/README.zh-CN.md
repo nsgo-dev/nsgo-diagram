@@ -129,7 +129,7 @@ ui.TextView{MarkdownFunc: reply.Get, Options: textview.Options{Streaming: true},
 
 ## TSX
 
-在 Go 宿主中以副作用方式导入 `tsx` 包，与 NSGo 的 `tsx/textview` 或 `tsx/ui` 并列。两个组件统一注册到 TSX 模块 `"nsgo-rich"`，`go tool nsgo check` 会把宿主实际注册的组件类型写入 `.nsgo/types/nsgo-rich.d.ts`：
+在 Go 宿主中以副作用方式导入 `tsx` 包，与 [NSGo TSX](https://github.com/nsgo-dev/nsgo-tsx) 的 `pkg/textview` 或 `pkg/ui` 并列。两个组件统一注册到 TSX 模块 `"nsgo-rich"`，`go tool nsgo check` 会把宿主实际注册的组件类型写入 `.nsgo/types/nsgo-rich.d.ts`：
 
 ```go
 // 同时注册 Formula 和 Diagram：

@@ -2,8 +2,8 @@
 package tsx
 
 import (
+	"github.com/nsgo-dev/nsgo-tsx/pkg/tsx"
 	"github.com/nsgo-dev/nsgo/core"
-	"github.com/nsgo-dev/nsgo/tsx"
 
 	"github.com/nsgo-dev/nsgo-rich/formula"
 )

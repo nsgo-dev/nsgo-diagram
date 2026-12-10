@@ -3,6 +3,7 @@ package diagram
 import (
 	"encoding/base64"
 	"math"
+	"runtime"
 	"testing"
 	"time"
 
@@ -41,20 +42,45 @@ func TestDiagramIconsUseTheAppsSet(t *testing.T) {
 	}
 	count := func(id string, c core.Color) int {
 		n := 0
-		for _, f := range fills(app.Find("id:" + id)) {
+		for _, f := range iconFills(app, id) {
 			if f == c {
 				n++
 			}
 		}
 		return n
 	}
-	if count("missing", red) != 0 || count("red", red) != 2 || count("blue", blue) != 2 || count("blue", red) != 0 || count("current", red) != 2 {
-		t.Fatalf("inline/node icons missing or documents leaked between cached layouts: missing=%v red=%v blue=%v current=%v", fills(app.Find("id:missing")), fills(app.Find("id:red")), fills(app.Find("id:blue")), fills(app.Find("id:current")))
+	ok := func() bool {
+		return count("missing", red) == 0 && count("red", red) == 2 && count("blue", blue) == 2 && count("blue", red) == 0 && count("current", red) == 2
+	}
+	if runtime.GOOS == "js" {
+		// The browser decodes the icons after the first frame.
+		app.WaitUntil(10*time.Second, ok)
+	} else if !ok() {
+		t.Fatalf("inline/node icons missing or documents leaked between cached layouts: missing=%v red=%v blue=%v current=%v", iconFills(app, "missing"), iconFills(app, "red"), iconFills(app, "blue"), iconFills(app, "current"))
 	}
 	if app.Find("id:red").Frame.Size.Width <= app.Find("id:missing").Frame.Size.Width {
 		t.Error("an available inline icon reserves no room")
 	}
 	app.Screenshot("diagram-icons")
+}
+
+// iconFills are the colors the diagram's icons are filled with. The browser draws an SVG whole, as an image with no fills to read, so on the web they are the pixels at the icons' middles.
+func iconFills(app *nsgotest.App, id string) []core.Color {
+	v := app.Find("id:" + id)
+	if runtime.GOOS != "js" {
+		return fills(v)
+	}
+	img := app.Capture()
+	at, scale := v.WindowFrame().Origin, float32(img.Bounds().Dx())/800
+	var out []core.Color
+	for _, op := range v.Ops {
+		if op.Kind == core.DrawImage {
+			x, y := float32(at.X)+op.X+op.W/2, float32(at.Y)+op.Y+op.H/2
+			r, g, b, _ := img.At(int(x*scale), int(y*scale)).RGBA()
+			out = append(out, core.RGB(r>>8<<16|g>>8<<8|b>>8))
+		}
+	}
+	return out
 }
 
 // Image pictures use the canvas image loader, with the node's fit or stretch geometry.
