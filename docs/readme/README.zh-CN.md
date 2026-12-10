@@ -36,6 +36,8 @@
   - 流程图、时序图、类图、状态图、实体关系图、甘特图、饼图、思维导图、时间线等，随应用切换浅色或深色。
   - 按下带链接的元素会打开链接，指针停留时显示提示，容器较窄时宽流程图改为纵向排列。
 
+各项功能的详细用法见[指南](../public/zh/index.md)。
+
 ## 安装
 
 ```sh
@@ -78,7 +80,7 @@ textview.TextView{Markdown: source, Plugins: []textview.Plugin{formula.Plugin()}
 textview.TextView{Markdown: source, Plugins: []textview.Plugin{diagram.Plugin()}}
 ```
 
-`ui.TextView` 也有同样的 `Plugins` 字段，`textview.Provide` 可以把插件提供给某个作用域下的所有文本视图。仍在流式输出的 `mermaid` 代码块在完整之前显示为代码，复制时得到带围栏的源码，解析失败的图表显示其源码。
+`ui.TextView` 也有同样的 `Plugins` 字段，`textview.Provide` 可以把插件提供给某个作用域下的所有文本视图。设置 `StreamingCaret` 后，仍在流式输出的 `mermaid` 代码块在完整之前显示为代码。复制时得到带围栏的源码，解析失败的图表显示其源码。
 
 `formula.Plugin()` 使用默认渲染器；`formula.NewRenderer(formula.Fonts{…})` 用你自己的数学字体、文本字体和后备字体创建渲染器，它的 `Plugin()` 方法用这些字体排版。
 

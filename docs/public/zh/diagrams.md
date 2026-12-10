@@ -1,0 +1,103 @@
+---
+title: 图表
+description: 显示 Mermaid 图表，设置颜色，添加图标和链接，以及设置辅助技术读出的名称。
+group: 指南
+order: 22
+---
+
+`diagram.View` 可以在应用的任意位置显示 Mermaid 图表：
+
+```go
+import "github.com/nsgo-dev/nsgo-rich/diagram"
+
+diagram.View{Source: "flowchart LR\n  A[Draft] --> B{Review}\n  B -->|yes| C[Publish]"}
+```
+
+- 图表适应容器的宽度，空间较窄时宽流程图改为纵向排列。
+- `SourceFunc` 跟随 signal，`FontSize` 设置标签的字号，默认是 16。
+- Markdown 里的图表用[文本视图](text-views.md)的插件。
+
+## 图表类型
+
+图表由 [limu](https://limu.firede.com/) 读取和排版：
+
+- **流程**：流程图、泳道图、时序图、状态图、用户旅程图、事件建模
+- **结构**：类图、实体关系图、C4、架构图、块图、需求图、用例图
+- **计划**：甘特图、时间线、看板、Git 图
+- **数据**：饼图、XY 图、象限图、雷达图、桑基图、矩形树图、韦恩图
+- **思路**：思维导图、树形视图、石川图、Cynefin、Wardley 地图
+- **格式**：数据包图、铁路图
+
+它的网站有每种类型的示例。
+
+## 跟随应用的颜色
+
+图表随应用切换浅色或深色。`diagram` 不读取 `ui` 的调色板，所以要用 `ThemeFunc` 对应颜色：
+
+```go
+var themedDiagram = textview.Plugin{CodeLanguage: "mermaid", RenderCode: func(cx *core.Scope, code textview.CodeBlock) core.Node {
+	colors := ui.ColorsOf(cx)
+	return diagram.View{Source: code.Code, ErrorStyle: core.Style{FontFamily: core.FontMonospace}, ThemeFunc: func() *diagram.Theme {
+		c := colors.Now()
+		return &diagram.Theme{
+			Background: c.Inset, Text: c.Text, Muted: c.Muted, Line: c.Border,
+			Surface: c.Surface, SurfaceAlt: c.Raised, Border: c.Border,
+			Accent: c.Accent, Critical: c.Danger,
+			Series: [8]core.Color{c.Accent, c.Up, c.Warn, c.Danger, c.Info, c.Muted, c.AccentFill, c.Down},
+			Radius: float32(ui.RadiusControl), StrokeWidth: 1,
+		}
+	}}
+}}
+
+ui.TextView{Markdown: source, Plugins: []textview.Plugin{themedDiagram}}
+```
+
+- 调色板或外观变化时，图表就地换色。
+- 留空（零值）的字段保持默认外观，所以主题可以只设置一种颜色。
+- 颜色固定时改用 `Theme`。两者只能设置一个。
+
+## 添加图标和图片
+
+`Icons` 为图表里用到的图标名称提供 SVG：
+
+```go
+diagram.View{
+	Source: "flowchart LR\n  A[fa:fa-car Drive] --> B[Arrive]",
+	Icons:  map[string]*core.SVG{"fa:fa-car": car},
+}
+```
+
+- `car` 来自 `core.ParseSVG`，或 `lucide` 这样的图标包。
+- 没有内置图标。名称没有对应的 SVG 时，不显示图标。
+- Mermaid 的 `img` 形状可以加载 `http`、`https`、`asset`、`file` 和 `blob` 地址。
+
+## 添加链接和提示
+
+Mermaid 的 `click` 把节点变成链接，还可以带一段提示：
+
+```text
+flowchart LR
+  A[Guide] --> B[Reference]
+  click A "https://nsgo.dev/" "Open the guide"
+```
+
+按下节点会由系统打开地址。在桌面上，指针停留在节点上时显示提示。
+
+图表源码来自不可信的人时，请先检查其中的链接。
+
+## 设置辅助技术读出的内容
+
+图表会读出 Mermaid 里的标题和描述：
+
+```text
+flowchart LR
+  accTitle: Sign in
+  accDescr: How a user signs in
+  A[Form] --> B[Home]
+```
+
+设置 `Label` 可以换成别的内容。两者都没有时，中文界面读作“图表”。
+
+## 处理错误
+
+无法解析的图表以文本显示源码，样式由 `ErrorClass` 和 `ErrorStyle` 决定；插件使用等宽字体。
